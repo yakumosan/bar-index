@@ -697,6 +697,8 @@ function setMode(value) {
 
 // Short names that can also mark a boundary in unspaced input.
 const ingredientAliases = {
+  cognac: ["ブランデー", "brandy"],
+  calvados: ["ブランデー", "brandy"],
   vanillaVodka: ["ウォッカ", "vodka", "バニラ", "vanilla"],
   passionLiqueur: ["パッション", "パッションフルーツ", "passion", "passion fruit"],
   passionPuree: ["パッション", "パッションフルーツ", "passion", "passion fruit"],
@@ -773,18 +775,31 @@ function ingredientGroups(value) {
   return [[]];
 }
 
+const baseSpirits = {
+  gin: { label: "ジン", keys: ["gin"] },
+  vodkaBase: { label: "ウォッカ", keys: ["vodka", "vanillaVodka"] },
+  rumBase: { label: "ラム", keys: ["rum", "aged"] },
+  tequila: { label: "テキーラ", keys: ["tequila"] },
+  whiskeyBase: { label: "ウイスキー", keys: ["whiskey", "bourbon", "scotch"] },
+  brandyBase: { label: "ブランデー", keys: ["cognac", "calvados"] }
+};
+
+function matchesSelection(key) {
+  return selected.has(key) ||
+    [...selected].some(id => baseSpirits[id]?.keys.includes(key));
+}
+
 function renderIngredients(groups) {
-  const matching = new Set(groups.flat());
-  document.getElementById("ingredients").innerHTML =
-    Object.entries(materials)
-      .filter(([key]) => !groups.length || selected.has(key) || matching.has(key))
-      .map(([key, names]) => `
-        <button
-          class="${selected.has(key) ? "active" : ""}"
-          onclick="toggleIngredient('${key}')">
-          ${names[1]}
-        </button>
-      `).join("");
+  const visible = new Set(groups.length ? groups.flat() : Object.keys(baseSpirits));
+  selected.forEach(id => visible.add(id));
+  document.getElementById("ingredients").innerHTML = [...visible]
+    .map(id => `
+      <button
+        class="${selected.has(id) ? "active" : ""}"
+        onclick="toggleIngredient('${id}')">
+        ${baseSpirits[id]?.label ?? (id === "vodka" ? "プレーンウォッカ" : id === "whiskey" ? "ウイスキー（種類指定なし）" : materials[id][1])}
+      </button>
+    `).join("");
 }
 
 function toggleIngredient(key) {
@@ -826,11 +841,11 @@ function render() {
 
     if (selected.size) {
       matches = matches.filter(c =>
-        c.recipe.some(([key]) => selected.has(key))
+        c.recipe.some(([key]) => matchesSelection(key))
       );
 
       const score = c =>
-        c.recipe.filter(([key]) => selected.has(key)).length / c.recipe.length;
+        c.recipe.filter(([key]) => matchesSelection(key)).length / c.recipe.length;
       matches.sort((a, b) => score(b) - score(a));
     }
   }
@@ -842,7 +857,7 @@ function render() {
     matches.length ? matches.map(c => {
 
       const missing = c.recipe
-        .filter(([key, amount]) => !selected.has(key) && !amount.includes("任意") && amount !== "お好みで")
+        .filter(([key, amount]) => !matchesSelection(key) && !amount.includes("任意") && amount !== "お好みで")
         .map(([key]) => materials[key][1]);
 
       return `

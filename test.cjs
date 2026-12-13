@@ -6,11 +6,11 @@ const script = fs.readFileSync(__dirname + '/index.html', 'utf8').split('<script
 const fields = {};
 const document = {
   getElementById(id) {
-    return fields[id] ??= {value: '', addEventListener() {}, classList: {toggle() {}}};
+    return fields[id] ??= {value: '', setAttribute() {}, addEventListener() {}, classList: {toggle() {}}};
   }
 };
-const { cocktails, materials, render, setMode, toggleIngredient, baseSpirits } =
-  vm.runInNewContext(script + '\n({ cocktails, materials, render, setMode, toggleIngredient, baseSpirits })', {document});
+const { cocktails, materials, render, setMode, toggleIngredient, setUnit, recipeParts, baseSpirits } =
+  vm.runInNewContext(script + '\n({ cocktails, materials, render, setMode, toggleIngredient, setUnit, recipeParts, baseSpirits })', {document});
 const rows = Array.from(cocktails);
 assert.equal(rows.length, 116);
 for (const key of ['name', 'jp']) assert.equal(new Set(rows.map(c => c[key])).size, rows.length);
@@ -25,10 +25,17 @@ const hira = s => s.replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeA
 for (const c of rows) {
   assert(c.method && c.garnish && c.glass && c.recipe.length >= 2);
   for (const [key, amount] of c.recipe) assert(materials[key] && amount, c.name);
-  if (c.short) {
-    const total = c.recipe.reduce((sum, [,v]) => sum + (v.endsWith(' ml') ? parseFloat(v) : 0), 0);
-    assert.equal(total, 90, c.name);
-  }
+  const parts = recipeParts(c.recipe);
+  const amounts = c.recipe.map(([,v]) => v.endsWith(' ml') ? parseFloat(v) : 0);
+  if (amounts.filter(Boolean).length >= 2) {
+    const i = amounts.findIndex(Boolean);
+    assert.equal(parts.length, amounts.length);
+    assert(parts[i] > 0);
+    parts.forEach((n,j) => {
+      assert(Number.isInteger(n));
+      assert.equal(n * amounts[i], amounts[j] * parts[i], c.name);
+    });
+  } else assert.equal(parts.length, 0);
   for (const q of [c.name, c.jp, hira(c.jp)]) assert(results('search', q).includes(c.name), q);
 }
 for (const q of ['Singapore Sling', 'シンガポールスリング', 'しんがぽーるすりんぐ']) {
@@ -37,6 +44,20 @@ for (const q of ['Singapore Sling', 'シンガポールスリング', 'しんが
 assert.deepEqual(results("search", "ぶるどっぐ"), ["Bulldog"]);
 assert.deepEqual(results("search", "きーる"), ["Kir", "Kir Royal"]);
 assert.deepEqual(results("search", "れげえぱんち"), ["Peach Oolong"]);
+results('search', 'White Lady');
+const original = fields.results.innerHTML;
+assert.match(original, /40 ml[\s\S]*30 ml[\s\S]*20 ml/);
+setUnit('ratio');
+assert.match(fields.results.innerHTML, /4 : 3 : 2/);
+results('search', 'Vesper');
+assert.match(fields.results.innerHTML, /6 : 2 : 1/);
+results('search', 'Porn Star Martini');
+assert.match(fields.results.innerHTML, /5 : 2 : 5[\s\S]*50 ml（別添え）/);
+results('search', 'Martinez');
+assert.match(fields.results.innerHTML, /1 : 1[\s\S]*1 バースプーン[\s\S]*2 dash/);
+results('search', 'White Lady');
+setUnit('ml');
+assert.equal(fields.results.innerHTML, original);
 setMode('ingredient');
 assert.equal(fields.ingredients.innerHTML.match(/<button/g).length, 6);
 for (const term of ['スイート', 'スウィート', 'すうぃーと']) {

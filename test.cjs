@@ -49,6 +49,7 @@ const original = fields.results.innerHTML;
 assert.match(original, /40 ml[\s\S]*30 ml[\s\S]*20 ml/);
 setUnit('ratio');
 assert.match(fields.results.innerHTML, /4 : 3 : 2/);
+for (const part of [4, 3, 2]) assert(fields.results.innerHTML.includes(`<span>${part}</span>`));
 results('search', 'Vesper');
 assert.match(fields.results.innerHTML, /6 : 2 : 1/);
 results('search', 'Porn Star Martini');

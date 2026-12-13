@@ -1700,7 +1700,7 @@ function render() {
           ${c.recipe.map(([key, amount], i) => `
             <div class="recipe">
               <span>${materials[key][1]}</span>
-              <span>${parts[i] ? parts[i] + " 部" : amount}</span>
+              <span>${parts[i] || amount}</span>
             </div>
           `).join("")}
 

@@ -668,6 +668,7 @@ let selected = new Set();
 function normalize(value) {
   return value.normalize("NFKC")
     .toLowerCase()
+    .replace(/[ぁ-ゖ]/g, kana => String.fromCharCode(kana.charCodeAt(0) + 0x60))
     .replace(/ñ/g, "n")
     .replace(/ピニャ/g, "ピナ")
     .replace(/ベスパ/g, "ヴェスパ")
@@ -712,12 +713,13 @@ const ingredientAliases = {
   cranberry: ["クランベリー", "cranberry"],
   raspberry: ["ラズベリー", "フランボワーズ", "raspberry"],
   ale: ["ジンジャー", "ginger", "ジンジャーエール"],
-  tea: ["紅茶", "ティー", "ダージリン", "tea"],
+  egg: ["らんぱく"],
+  tea: ["こうちゃ", "こうちゃリキュール", "紅茶", "ティー", "ダージリン", "tea"],
   chartreuse: ["シャルトリューズ", "chartreuse", "シャルトリューズヴェール"],
   maraschino: ["マラスキノ"],
-  aged: ["ダークラム", "ラム", "rum", "dark rum"],
+  aged: ["じゅくせいラム", "ダークラム", "ラム", "rum", "dark rum"],
   cacao: ["カカオ", "cacao"],
-  cream: ["クリーム", "cream"],
+  cream: ["なまクリーム", "クリーム", "cream"],
   tomato: ["トマト", "tomato"],
   sauce: ["ウスター"],
   pepper: ["胡椒", "コショウ"],
@@ -728,8 +730,8 @@ const ingredientAliases = {
   champagne: ["シャンパーニュ", "スパークリング", "sparkling"],
   cachaca: ["cachaca"],
   honey: ["はちみつ", "蜂蜜", "ハニー", "honey"],
-  cane: ["砂糖", "sugar"],
-  fruit: ["ライム", "lime"],
+  cane: ["しろざとう", "さとう", "砂糖", "sugar"],
+  fruit: ["ライムかじつ", "ライム", "lime"],
   bourbon: ["バーボン", "bourbon", "ウイスキー", "ウィスキー", "whiskey", "whisky"],
   rum: ["ラム", "rum"],
   whiskey: ["ウィスキー", "whisky"],
@@ -737,7 +739,7 @@ const ingredientAliases = {
   dry: ["ベルモット", "vermouth"],
   lime: ["ライム", "lime"],
   lemon: ["レモン", "lemon"],
-  sugar: ["シュガー", "シロップ", "砂糖", "sugar", "syrup"],
+  sugar: ["シュガー", "シロップ", "さとう", "砂糖", "sugar", "syrup"],
   bitters: ["ビターズ", "bitters"]
 };
 

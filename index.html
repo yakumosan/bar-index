@@ -162,6 +162,7 @@ footer {
 <div id="namePanel">
   <input id="search" type="search"
     placeholder="例：Martini / マティーニ"
+    autocorrect="off" autocapitalize="none" spellcheck="false"
     oninput="render()">
 </div>
 
@@ -379,7 +380,7 @@ function render() {
 
   if (mode === "name") {
     const query = normalize(
-      document.getElementById("search").value
+      nameSearch.value.replace(/[\u200B-\u200D\u2060]/g, "")
     );
 
     matches = matches.filter(c =>
@@ -442,6 +443,10 @@ function render() {
       `;
     }).join("") : "<p>該当するカクテルがありません。</p>";
 }
+
+const nameSearch = document.getElementById("search");
+nameSearch.addEventListener("compositionend", render);
+nameSearch.addEventListener("search", render);
 
 renderIngredients();
 render();

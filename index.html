@@ -1517,11 +1517,8 @@ const ingredientAliases = {
   overproof: ["ラム", "rum"],
   cassis: ["カシス", "cassis"],
   spark: ["スパークリング", "sparkling", "ワイン", "wine"],
-  pisco: ["ブランデー", "brandy"],
   white: ["からくちしろわいん", "しろわいん", "白ワイン", "ワイン", "wine"],
   rye: ["ライ", "rye", "ウイスキー", "ウィスキー", "whisky", "whiskey"],
-  cognac: ["ブランデー", "brandy"],
-  calvados: ["ブランデー", "brandy"],
   vanillaVodka: ["ウォッカ", "vodka", "バニラ", "vanilla"],
   passionLiqueur: ["パッション", "パッションフルーツ", "passion", "passion fruit"],
   passionPuree: ["パッション", "パッションフルーツ", "passion", "passion fruit"],
@@ -1608,18 +1605,35 @@ const baseSpirits = {
   brandyBase: { label: "ブランデー", keys: ["cognac", "calvados", "brandy", "pisco"] }
 };
 
-function matchesSelection(key) {
-  return selected.has(key) ||
-    [...selected].some(id => baseSpirits[id]?.keys.includes(key));
+// Only the generic brandy and cognac queries include the full brandy family.
+const orangeLiqueurs = ["cointreau", "triple"];
+const searchGroups = {
+  brandy: baseSpirits.brandyBase.keys,
+  cognac: baseSpirits.brandyBase.keys,
+  cointreau: orangeLiqueurs,
+  triple: orangeLiqueurs
+};
+
+function expandIngredients(keys) {
+  return [...new Set(keys.flatMap(key =>
+    searchGroups[key] ?? baseSpirits[key]?.keys ?? [key]
+  ))];
+}
+
+function selectedId(id) {
+  const group = searchGroups[id] ?? baseSpirits[id]?.keys;
+  if (!group) return selected.has(id) ? id : undefined;
+  return [...selected].find(key => (searchGroups[key] ?? baseSpirits[key]?.keys) === group);
 }
 
 function renderIngredients(groups) {
   const visible = new Set(groups.length ? groups.flat() : Object.keys(baseSpirits));
   selected.forEach(id => visible.add(id));
+  if (visible.has("brandyBase") && visible.has("brandy")) visible.delete("brandy");
   document.getElementById("ingredients").innerHTML = [...visible]
     .map(id => `
       <button
-        class="${selected.has(id) ? "active" : ""}"
+        class="${selectedId(id) ? "active" : ""}"
         onclick="toggleIngredient('${id}')">
         ${baseSpirits[id]?.label ?? (id === "vodka" ? "プレーンウォッカ" : id === "whiskey" ? "ウイスキー（種類指定なし）" : materials[id][1])}
       </button>
@@ -1627,8 +1641,9 @@ function renderIngredients(groups) {
 }
 
 function toggleIngredient(key) {
-  if (selected.has(key)) {
-    selected.delete(key);
+  const active = selectedId(key);
+  if (active) {
+    selected.delete(active);
   } else {
     selected.add(key);
     ingredientSearch.value = "";
@@ -1645,6 +1660,7 @@ function resetIngredients() {
 
 function render() {
   let matches = [...cocktails];
+  const selectedKeys = new Set(expandIngredients([...selected]));
 
   if (mode === "name") {
     const query = normalize(
@@ -1658,7 +1674,7 @@ function render() {
     );
 
   } else {
-    const groups = ingredientGroups(ingredientSearch.value);
+    const groups = ingredientGroups(ingredientSearch.value).map(expandIngredients);
     renderIngredients(groups);
     matches = matches.filter(c =>
       groups.every(keys => c.recipe.some(([key]) => keys.includes(key)))
@@ -1666,11 +1682,11 @@ function render() {
 
     if (selected.size) {
       matches = matches.filter(c =>
-        c.recipe.some(([key]) => matchesSelection(key))
+        c.recipe.some(([key]) => selectedKeys.has(key))
       );
 
       const score = c =>
-        c.recipe.filter(([key]) => matchesSelection(key)).length / c.recipe.length;
+        c.recipe.filter(([key]) => selectedKeys.has(key)).length / c.recipe.length;
       matches.sort((a, b) => score(b) - score(a));
     }
   }
@@ -1682,7 +1698,7 @@ function render() {
     matches.length ? matches.map(c => {
 
       const missing = c.recipe
-        .filter(([key, amount]) => !matchesSelection(key) && !amount.includes("任意") && amount !== "お好みで")
+        .filter(([key, amount]) => !selectedKeys.has(key) && !amount.includes("任意") && amount !== "お好みで")
         .map(([key]) => materials[key][1]);
 
       return `

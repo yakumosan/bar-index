@@ -33,6 +33,9 @@ for (const c of rows) {
 }
 setMode('ingredient');
 assert.equal(fields.ingredients.innerHTML.match(/<button/g).length, 6);
+for (const term of ['スイート', 'スウィート', 'すうぃーと']) {
+  assert.deepEqual(results('ingredientSearch', 'ジン' + term + 'ベルモットオレンジビターズマラスキーノ'), ['Martinez'], term);
+}
 for (const [key, names] of Object.entries(materials)) {
   const expected = rows.filter(c => c.recipe.some(([k]) => k === key));
   assert(expected.length, key);

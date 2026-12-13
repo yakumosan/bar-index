@@ -295,6 +295,7 @@ const materials = {
   grand: ["Grand Marnier", "グランマルニエ"],
   flower: ["Orange Flower Water", "オレンジフラワーウォーター"],
   vanilla: ["Vanilla Extract", "バニラエキストラクト"],
+  cherryBrandy: ["Cherry Brandy", "チェリーブランデー"],
   cherry: ["Cherry Sangue Morlacco", "チェリーリキュール"],
   ben: ["Benedictine DOM", "ベネディクティン"],
   port: ["Tawny Port", "トウニーポート"],
@@ -1128,6 +1129,21 @@ const cocktails = [
     iba: "singapore-sling"
   },
   {
+    name: "Singapore Sling (Lemon & Soda)",
+    jp: "シンガポール・スリング（レモン＆ソーダ）",
+    recipe: [
+      ["gin", "45 ml"],
+      ["cherryBrandy", "15 ml"],
+      ["lemon", "20 ml"],
+      ["cane", "小さじ1〜2"],
+      ["soda", "適量"]
+    ],
+    method: "ドライジンを使用。ソーダ以外を氷とシェイクし、氷を入れたグラスにこす。ソーダで満たし、軽くステア",
+    glass: "タンブラー",
+    garnish: "マラスキーノチェリー",
+    source: "BAR INDEX 参考配合"
+  },
+  {
     name: "Tuxedo",
     jp: "タキシード",
     short: true,
@@ -1343,6 +1359,7 @@ const ingredientAliases = {
   islay: ["アイラ", "islay", "ウイスキー", "ウィスキー", "whisky", "whiskey"],
   red: ["あかわいん", "ワイン", "wine"],
   vanilla: ["バニラ", "vanilla"],
+  cherryBrandy: ["チェリー", "cherry", "チェリーリキュール"],
   cherry: ["チェリー", "cherry"],
   ben: ["benedictine"],
   port: ["ポートワイン", "port"],

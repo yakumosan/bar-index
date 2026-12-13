@@ -12,7 +12,7 @@ const document = {
 const { cocktails, materials, render, setMode, toggleIngredient, baseSpirits } =
   vm.runInNewContext(script + '\n({ cocktails, materials, render, setMode, toggleIngredient, baseSpirits })', {document});
 const rows = Array.from(cocktails);
-assert.equal(rows.length, 100);
+assert.equal(rows.length, 101);
 for (const key of ['name', 'jp']) assert.equal(new Set(rows.map(c => c[key])).size, rows.length);
 function results(field, text) {
   fields[field].value = text;
@@ -31,6 +31,9 @@ for (const c of rows) {
   }
   for (const q of [c.name, c.jp, hira(c.jp)]) assert(results('search', q).includes(c.name), q);
 }
+for (const q of ['Singapore Sling', 'シンガポールスリング', 'しんがぽーるすりんぐ']) {
+  assert.deepEqual(results('search', q), ['Singapore Sling', 'Singapore Sling (Lemon & Soda)']);
+}
 setMode('ingredient');
 assert.equal(fields.ingredients.innerHTML.match(/<button/g).length, 6);
 for (const term of ['スイート', 'スウィート', 'すうぃーと']) {
@@ -45,6 +48,8 @@ for (const [key, names] of Object.entries(materials)) {
   }
 }
 for (const [q, keys] of [
+  ['じんちぇりーれもんそーだ', ['gin', 'cherryBrandy', 'lemon', 'soda']],
+  ['ジンチェリーパイナップル', ['gin', 'cherry', 'pineapple']],
   ['じんれもんしろっぷ', ['gin','lemon','sugar']],
   ['じん カンパリ', ['gin','campari']],
   ['Vodkaピーチ', ['vodka','peach']],

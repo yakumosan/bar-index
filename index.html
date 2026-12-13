@@ -335,18 +335,54 @@ function setMode(value) {
   render();
 }
 
-function renderIngredients(query) {
-  const matching = new Set();
-  const entries = Object.entries(materials);
-  for (const [key, names] of entries) {
-    if (names.some(name => normalize(name).includes(query))) {
-      matching.add(key);
+// Short names that can also mark a boundary in unspaced input.
+const ingredientAliases = {
+  rum: ["ラム", "rum"],
+  whiskey: ["ウィスキー", "whisky"],
+  sweet: ["ベルモット", "vermouth"],
+  dry: ["ベルモット", "vermouth"],
+  lime: ["ライム", "lime"],
+  lemon: ["レモン", "lemon"],
+  sugar: ["シュガー", "シロップ", "砂糖", "sugar", "syrup"],
+  bitters: ["ビターズ", "bitters"]
+};
+
+const ingredientNames = Object.entries(materials).map(([key, names]) =>
+  [key, [...names, ...(ingredientAliases[key] || [])].map(normalize)]
+);
+
+function ingredientGroups(value) {
+  const query = normalize(value);
+  if (!query) return [];
+
+  // Prefer whole names. Only the final ingredient may still be incomplete.
+  const paths = new Map([[0, []]]);
+  for (const [start, groups] of paths) {
+    const rest = query.slice(start);
+    const partial = [];
+    const prefixes = new Map();
+    for (const [key, names] of ingredientNames) {
+      if (names.some(name => name.includes(rest))) partial.push(key);
+      for (const name of names) {
+        if (name.length >= rest.length || !rest.startsWith(name)) continue;
+        if (!prefixes.has(name)) prefixes.set(name, []);
+        prefixes.get(name).push(key);
+      }
+    }
+    if (partial.length) return [...groups, partial];
+    for (const [name, keys] of prefixes) {
+      const end = start + name.length;
+      if (!paths.has(end)) paths.set(end, [...groups, keys]);
     }
   }
+  return [[]];
+}
 
+function renderIngredients(groups) {
+  const matching = new Set(groups.flat());
   document.getElementById("ingredients").innerHTML =
-    entries
-      .filter(([key]) => selected.has(key) || matching.has(key))
+    Object.entries(materials)
+      .filter(([key]) => !groups.length || selected.has(key) || matching.has(key))
       .map(([key, names]) => `
         <button
           class="${selected.has(key) ? "active" : ""}"
@@ -354,7 +390,6 @@ function renderIngredients(query) {
           ${names[1]}
         </button>
       `).join("");
-  return matching;
 }
 
 function toggleIngredient(key) {
@@ -388,13 +423,11 @@ function render() {
     );
 
   } else {
-    const query = normalize(ingredientSearch.value);
-    const matching = renderIngredients(query);
-    if (query) {
-      matches = matches.filter(c =>
-        c.recipe.some(([key]) => matching.has(key))
-      );
-    }
+    const groups = ingredientGroups(ingredientSearch.value);
+    renderIngredients(groups);
+    matches = matches.filter(c =>
+      groups.every(keys => c.recipe.some(([key]) => keys.includes(key)))
+    );
 
     if (selected.size) {
       matches = matches.filter(c =>

@@ -23,6 +23,17 @@ main {
   padding: 32px 20px;
 }
 
+.result-tools, .units {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.units button { padding: 0 11px; min-height: 44px; }
+.units button:first-child { border-radius: 8px 0 0 8px; }
+.units button:last-child { border-radius: 0 8px 8px 0; }
+.ratio { margin-bottom: 12px; font-size: 20px; color: #dedbd0; }
+
 h1 {
   font-size: 32px;
   letter-spacing: 5px;
@@ -121,10 +132,11 @@ input {
   line-height: 1.8;
 }
 
+.result-tools { margin: 6px 0; }
+
 #count {
   color: #92928b;
   font-size: 12px;
-  margin: 24px 0 14px;
 }
 
 footer {
@@ -180,7 +192,13 @@ footer {
   </button>
 </div>
 
-<div id="count"></div>
+<div class="result-tools">
+  <div id="count"></div>
+  <div class="units" role="group" aria-label="分量の表示">
+    <button id="ml" class="active" aria-pressed="true" onclick="setUnit('ml')">ミリ数</button>
+    <button id="ratio" aria-pressed="false" onclick="setUnit('ratio')">比率</button>
+  </div>
+</div>
 <div id="results"></div>
 
 <footer>BAR INDEX — VERSION 0.1</footer>
@@ -322,11 +340,11 @@ const cocktails = [
   {
     name: "Martini",
     jp: "マティーニ",
-    short: true,
-    recipe: [["gin", "77 ml"], ["dry", "13 ml"]],
+    recipe: [["gin", "60 ml"], ["dry", "10 ml"]],
     method: "ステア",
     garnish: "レモンピールの香りを移す、またはグリーンオリーブ",
-    glass: "カクテルグラス"
+    glass: "カクテルグラス",
+    iba: "dry-martini"
   },
   {
     name: "Negroni",
@@ -338,51 +356,48 @@ const cocktails = [
     ],
     method: "ステア",
     garnish: "オレンジスライス半枚",
-    glass: "ロックグラス"
+    glass: "ロックグラス",
+    iba: "negroni"
   },
   {
     name: "Daiquiri",
     jp: "ダイキリ",
-    short: true,
-    recipe: [["rum", "54 ml"], ["lime", "22.5 ml"], ["sugar", "13.5 ml"]],
-    method: "シェイク",
+    recipe: [["rum", "60 ml"], ["lime", "20 ml"], ["cane", "2 バースプーン"]],
+    method: "ライム果汁とラムに細目の白砂糖を溶かし、氷とシェイクしてこす",
     garnish: "なし",
-    glass: "カクテルグラス"
+    glass: "カクテルグラス",
+    iba: "daiquiri"
   },
   {
     name: "Margarita",
     jp: "マルガリータ",
-    short: true,
-    recipe: [["tequila", "53 ml"], ["cointreau", "21 ml"], ["lime", "16 ml"]],
+    recipe: [["tequila", "50 ml"], ["triple", "20 ml"], ["lime", "15 ml"]],
     method: "シェイク",
     garnish: "グラスの縁の半周に塩（任意）",
-    glass: "カクテルグラス"
+    glass: "カクテルグラス",
+    iba: "margarita"
   },
   {
     name: "Manhattan",
     jp: "マンハッタン",
-    short: true,
-    recipe: [["whiskey", "64.5 ml"], ["sweet", "25.5 ml"], ["bitters", "2 dash"]],
+    recipe: [["rye", "50 ml"], ["sweet", "20 ml"], ["bitters", "1 dash"]],
     method: "ステア",
     garnish: "カクテルチェリー",
-    glass: "カクテルグラス"
+    glass: "カクテルグラス",
+    iba: "manhattan"
   },
   {
     name: "Old Fashioned",
     jp: "オールドファッションド",
-    recipe: [
-      ["whiskey", "60 ml"],
-      ["sugar", "5 ml"],
-      ["bitters", "2 dash"]
-    ],
-    method: "ステア",
+    recipe: [["bourbon", "45 ml"], ["cube", "1個"], ["bitters", "数ダッシュ"], ["water", "数ダッシュ"]],
+    method: "角砂糖にビターズと水を加えて溶かし、氷とバーボン（またはライ）を加えてステア",
     garnish: "オレンジスライスまたはピールとカクテルチェリー",
-    glass: "ロックグラス"
+    glass: "ロックグラス",
+    iba: "old-fashioned"
   },
   {
     name: "Gimlet",
     jp: "ギムレット",
-    short: true,
     recipe: [["gin", "60 ml"], ["lime", "20 ml"], ["sugar", "10 ml"]],
     method: "シェイク",
     garnish: "なし",
@@ -391,12 +406,7 @@ const cocktails = [
   {
     name: "Tom Collins",
     jp: "トムコリンズ",
-    recipe: [
-      ["gin", "45 ml"],
-      ["lemon", "30 ml"],
-      ["sugar", "15 ml"],
-      ["soda", "適量"]
-    ],
+    recipe: [["gin", "45 ml"], ["lemon", "30 ml"], ["sugar", "15 ml"], ["soda", "60 ml"]],
     method: "ソーダ以外をシェイクし、ソーダで満たす",
     garnish: "レモンスライスとマラスキーノチェリー",
     glass: "コリンズグラス"
@@ -404,7 +414,6 @@ const cocktails = [
   {
     name: "Kamikaze",
     jp: "カミカゼ",
-    short: true,
     recipe: [["vodka", "30 ml"], ["cointreau", "30 ml"], ["lime", "30 ml"]],
     method: "シェイク",
     garnish: "なし",
@@ -422,8 +431,7 @@ const cocktails = [
   {
     name: "Boulevardier",
     jp: "ブールヴァルディエ",
-    short: true,
-    recipe: [["whiskey", "39 ml"], ["campari", "25.5 ml"], ["sweet", "25.5 ml"]],
+    recipe: [["whiskey", "45 ml"], ["campari", "30 ml"], ["sweet", "30 ml"]],
     method: "バーボンまたはライを使用。氷とステアし、冷やしたグラスに注ぐ",
     glass: "カクテルグラス",
     garnish: "オレンジピール（レモンピールでも可）",
@@ -450,7 +458,6 @@ const cocktails = [
   {
     name: "White Lady",
     jp: "ホワイト・レディ",
-    short: true,
     recipe: [["gin", "40 ml"], ["triple", "30 ml"], ["lemon", "20 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
@@ -460,7 +467,6 @@ const cocktails = [
   {
     name: "Sidecar",
     jp: "サイドカー",
-    short: true,
     recipe: [["cognac", "50 ml"], ["triple", "20 ml"], ["lemon", "20 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
@@ -479,8 +485,7 @@ const cocktails = [
   {
     name: "Bee’s Knees",
     jp: "ビーズ・ニーズ",
-    short: true,
-    recipe: [["gin", "43.5 ml"], ["honey", "8.5 ml"], ["lemon", "19 ml"], ["orange", "19 ml"]],
+    recipe: [["gin", "52.5 ml"], ["honey", "小さじ2"], ["lemon", "22.5 ml"], ["orange", "22.5 ml"]],
     method: "果汁にハニーシロップを溶かし、ドライジンと氷を加えてシェイク。冷やしたグラスに注ぐ",
     glass: "カクテルグラス",
     garnish: "レモンまたはオレンジのピール（任意）",
@@ -543,8 +548,7 @@ const cocktails = [
   {
     name: "Espresso Martini",
     jp: "エスプレッソ・マティーニ",
-    short: true,
-    recipe: [["vodka", "37.5 ml"], ["coffee", "22.5 ml"], ["sugar", "7.5 ml"], ["espresso", "22.5 ml"]],
+    recipe: [["vodka", "50 ml"], ["coffee", "30 ml"], ["sugar", "10 ml"], ["espresso", "1ショット"]],
     method: "カルーアと濃いエスプレッソを使用。全材料を氷と強くシェイクし、冷やしたグラスに注ぐ",
     glass: "カクテルグラス",
     garnish: "コーヒー豆3粒",
@@ -553,8 +557,7 @@ const cocktails = [
   {
     name: "Lemon Drop Martini",
     jp: "レモン・ドロップ・マティーニ",
-    short: true,
-    recipe: [["vodka", "41.5 ml"], ["triple", "27.5 ml"], ["lemon", "21 ml"]],
+    recipe: [["vodka", "30 ml"], ["triple", "20 ml"], ["lemon", "15 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "なし",
@@ -563,8 +566,7 @@ const cocktails = [
   {
     name: "Dry Manhattan",
     jp: "ドライ・マンハッタン",
-    short: true,
-    recipe: [["whiskey", "67.5 ml"], ["dry", "22.5 ml"], ["bitters", "1 dash"]],
+    recipe: [["whiskey", "60 ml"], ["dry", "20 ml"], ["bitters", "1 dash"]],
     method: "バーボンまたはライを使用。氷とステアし、冷やしたグラスにこす",
     glass: "カクテルグラス",
     garnish: "レモンピール",
@@ -582,8 +584,7 @@ const cocktails = [
   {
     name: "Jack Rose",
     jp: "ジャック・ローズ",
-    short: true,
-    recipe: [["calvados", "56.5 ml"], ["lime", "22.5 ml"], ["grenadine", "11 ml"]],
+    recipe: [["calvados", "50 ml"], ["lime", "20 ml"], ["grenadine", "10 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "ライムピール（任意）",
@@ -610,8 +611,7 @@ const cocktails = [
   {
     name: "Cosmopolitan",
     jp: "コスモポリタン",
-    short: true,
-    recipe: [["vodka", "36 ml"], ["cointreau", "13.5 ml"], ["lime", "13.5 ml"], ["cranberry", "27 ml"]],
+    recipe: [["vodka", "40 ml"], ["cointreau", "15 ml"], ["lime", "15 ml"], ["cranberry", "30 ml"]],
     method: "シトロンウォッカを使用。氷とシェイクし、大きめのグラスにこす",
     glass: "カクテルグラス",
     garnish: "レモンツイスト",
@@ -620,8 +620,7 @@ const cocktails = [
   {
     name: "French Martini",
     jp: "フレンチ・マティーニ",
-    short: true,
-    recipe: [["vodka", "54 ml"], ["raspberry", "18 ml"], ["pineapple", "18 ml"]],
+    recipe: [["vodka", "45 ml"], ["raspberry", "15 ml"], ["pineapple", "15 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "レモンピールのオイルを振りかける",
@@ -648,7 +647,6 @@ const cocktails = [
   {
     name: "Last Word",
     jp: "ラスト・ワード",
-    short: true,
     recipe: [["gin", "22.5 ml"], ["chartreuse", "22.5 ml"], ["maraschino", "22.5 ml"], ["lime", "22.5 ml"]],
     method: "マラスキーノはルクサルドを使用。氷とシェイクし、冷やしたグラスにこす",
     glass: "カクテルグラス",
@@ -667,7 +665,6 @@ const cocktails = [
   {
     name: "Final Ward",
     jp: "ファイナルワード",
-    short: true,
     recipe: [["bourbon", "22.5 ml"], ["chartreuse", "22.5 ml"], ["maraschino", "22.5 ml"], ["lemon", "22.5 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
@@ -677,7 +674,6 @@ const cocktails = [
   {
     name: "Alexander",
     jp: "アレキサンダー",
-    short: true,
     recipe: [["cognac", "30 ml"], ["cacao", "30 ml"], ["cream", "30 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
@@ -696,8 +692,7 @@ const cocktails = [
   {
     name: "Vesper Martini",
     jp: "ヴェスパマティーニ",
-    short: true,
-    recipe: [["gin", "60 ml"], ["vodka", "20 ml"], ["lillet", "10 ml"]],
+    recipe: [["gin", "45 ml"], ["vodka", "15 ml"], ["lillet", "7.5 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "レモンピール",
@@ -706,14 +701,7 @@ const cocktails = [
   {
     name: "Porn Star Martini",
     jp: "ポーンスター・マティーニ",
-    short: true,
-    recipe: [
-      ["vanillaVodka", "37.5 ml"],
-      ["passionLiqueur", "15 ml"],
-      ["passionPuree", "37.5 ml"],
-      ["vanillaSugar", "1.5 バースプーン"],
-      ["champagne", "37.5 ml（別添え）"]
-    ],
+    recipe: [["vanillaVodka", "50 ml"], ["passionLiqueur", "20 ml"], ["passionPuree", "50 ml"], ["vanillaSugar", "2 バースプーン"], ["champagne", "50 ml（別添え）"]],
     method: "シャンパン以外を氷とシェイクし、冷やしたグラスに二重にこす。シャンパンは別のグラスに添える",
     glass: "カクテルグラス",
     garnish: "半分に切ったパッションフルーツに砂糖を振る",
@@ -722,7 +710,6 @@ const cocktails = [
   {
     name: "Chocolate Martini",
     jp: "チョコレート・マティーニ",
-    short: true,
     recipe: [["vodka", "30 ml"], ["chocolate", "30 ml"], ["cream", "30 ml"]],
     method: "氷としっかりシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
@@ -741,8 +728,7 @@ const cocktails = [
   {
     name: "Aviation",
     jp: "アビエーション",
-    short: true,
-    recipe: [["gin", "50.5 ml"], ["maraschino", "17 ml"], ["lemon", "17 ml"], ["violet", "5.5 ml"]],
+    recipe: [["gin", "45 ml"], ["maraschino", "15 ml"], ["lemon", "15 ml"], ["violet", "1 バースプーン"]],
     method: "砕いた氷とシェイクし、冷やしたグラスにこす",
     glass: "カクテルグラス",
     garnish: "マラスキーノチェリー（任意）",
@@ -796,8 +782,7 @@ const cocktails = [
   {
     name: "Brandy Crusta",
     jp: "ブランデー・クラスタ",
-    short: true,
-    recipe: [["brandy", "55.5 ml"], ["maraschino", "8 ml"], ["curacao", "5.5 ml"], ["lemon", "16 ml"], ["sugar", "5 ml"], ["bitters", "2 dash"]],
+    recipe: [["brandy", "52.5 ml"], ["maraschino", "7.5 ml"], ["curacao", "1 バースプーン"], ["lemon", "15 ml"], ["sugar", "1 バースプーン"], ["bitters", "2 dash"]],
     method: "縁を柑橘で湿らせ砂糖を付ける。氷とステアし、皮を内側に沿わせたグラスにこす",
     glass: "カクテルグラス",
     garnish: "砂糖のリムと長いオレンジまたはレモンの皮",
@@ -806,8 +791,7 @@ const cocktails = [
   {
     name: "Corpse Reviver #2",
     jp: "コープス・リバイバー No.2",
-    short: true,
-    recipe: [["gin", "22.5 ml"], ["cointreau", "22.5 ml"], ["lillet", "22.5 ml"], ["lemon", "22.5 ml"], ["absinthe", "1 dash"]],
+    recipe: [["gin", "30 ml"], ["cointreau", "30 ml"], ["lillet", "30 ml"], ["lemon", "30 ml"], ["absinthe", "1 dash"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "オレンジピール",
@@ -843,8 +827,7 @@ const cocktails = [
   {
     name: "Clover Club",
     jp: "クローバー・クラブ",
-    short: true,
-    recipe: [["gin", "54 ml"], ["raspSyrup", "18 ml"], ["lemon", "18 ml"], ["egg", "数滴"]],
+    recipe: [["gin", "45 ml"], ["raspSyrup", "15 ml"], ["lemon", "15 ml"], ["egg", "数滴"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "ラズベリー",
@@ -871,7 +854,6 @@ const cocktails = [
   {
     name: "Angel Face",
     jp: "エンジェル・フェイス",
-    short: true,
     recipe: [["gin", "30 ml"], ["apricot", "30 ml"], ["calvados", "30 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
@@ -881,8 +863,7 @@ const cocktails = [
   {
     name: "Between the Sheets",
     jp: "ビトウィーン・ザ・シーツ",
-    short: true,
-    recipe: [["rum", "24.5 ml"], ["cognac", "24.5 ml"], ["triple", "24.5 ml"], ["lemon", "16.5 ml"]],
+    recipe: [["rum", "30 ml"], ["cognac", "30 ml"], ["triple", "30 ml"], ["lemon", "20 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "なし",
@@ -909,8 +890,7 @@ const cocktails = [
   {
     name: "Hemingway Special",
     jp: "ヘミングウェイ・スペシャル",
-    short: true,
-    recipe: [["rum", "41.5 ml"], ["grape", "27.5 ml"], ["maraschino", "10.5 ml"], ["lime", "10.5 ml"]],
+    recipe: [["rum", "60 ml"], ["grape", "40 ml"], ["maraschino", "15 ml"], ["lime", "15 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "なし",
@@ -919,8 +899,7 @@ const cocktails = [
   {
     name: "Paper Plane",
     jp: "ペーパー・プレーン",
-    short: true,
-    recipe: [["bourbon", "22.5 ml"], ["nonino", "22.5 ml"], ["aperol", "22.5 ml"], ["lemon", "22.5 ml"]],
+    recipe: [["bourbon", "30 ml"], ["nonino", "30 ml"], ["aperol", "30 ml"], ["lemon", "30 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "なし",
@@ -947,8 +926,7 @@ const cocktails = [
   {
     name: "Martinez",
     jp: "マルティネス",
-    short: true,
-    recipe: [["gin", "42.5 ml"], ["sweet", "42.5 ml"], ["maraschino", "5 ml"], ["orangeBitters", "2 dash"]],
+    recipe: [["gin", "45 ml"], ["sweet", "45 ml"], ["maraschino", "1 バースプーン"], ["orangeBitters", "2 dash"]],
     method: "ロンドンドライジンを使い、氷とステアして冷やしたグラスにこす",
     glass: "カクテルグラス",
     garnish: "レモンピール",
@@ -975,7 +953,6 @@ const cocktails = [
   {
     name: "Naked and Famous",
     jp: "ネイキッド・アンド・フェイマス",
-    short: true,
     recipe: [["mezcal", "22.5 ml"], ["yellow", "22.5 ml"], ["aperol", "22.5 ml"], ["lime", "22.5 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
@@ -985,8 +962,7 @@ const cocktails = [
   {
     name: "Grasshopper",
     jp: "グラスホッパー",
-    short: true,
-    recipe: [["whiteCacao", "30 ml"], ["menthe", "30 ml"], ["cream", "30 ml"]],
+    recipe: [["whiteCacao", "20 ml"], ["menthe", "20 ml"], ["cream", "20 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "ミントの葉（任意）",
@@ -995,8 +971,7 @@ const cocktails = [
   {
     name: "Gin Basil Smash",
     jp: "ジン・バジル・スマッシュ",
-    short: true,
-    recipe: [["gin", "51.5 ml"], ["lemon", "19.5 ml"], ["sugar", "19 ml"], ["basil", "10枚"]],
+    recipe: [["gin", "60 ml"], ["lemon", "22.5 ml"], ["sugar", "22.5 ml"], ["basil", "10枚"]],
     method: "氷と強くシェイクし、冷やしたグラスに注ぐ",
     glass: "カクテルグラス",
     garnish: "なし",
@@ -1005,7 +980,7 @@ const cocktails = [
   {
     name: "Zombie",
     jp: "ゾンビ",
-    recipe: [["jamaica", "45 ml"], ["gold", "45 ml"], ["demRum", "30 ml"], ["lime", "20 ml"], ["falernum", "15 ml"], ["donn", "15 ml"], ["grenadine", "5 ml"], ["bitters", "1 dash"], ["pernod", "6滴"]],
+    recipe: [["jamaica", "45 ml"], ["gold", "45 ml"], ["demRum", "30 ml"], ["lime", "20 ml"], ["falernum", "15 ml"], ["donn", "15 ml"], ["grenadine", "小さじ1"], ["bitters", "1 dash"], ["pernod", "6滴"]],
     method: "ジャマイカ産ダークとプエルトリコ産ゴールドを使用。ドンズミックスは黄グレープフルーツ果汁2対シナモンシロップ1。砕いた氷170 gと数秒ブレンド",
     glass: "ハイボールグラス",
     garnish: "ミントの葉",
@@ -1059,8 +1034,7 @@ const cocktails = [
   {
     name: "South Side",
     jp: "サウスサイド",
-    short: true,
-    recipe: [["gin", "51.5 ml"], ["lemon", "25.5 ml"], ["sugar", "13 ml"], ["mint", "5〜6枚"], ["egg", "数滴（任意）"]],
+    recipe: [["gin", "60 ml"], ["lemon", "30 ml"], ["sugar", "15 ml"], ["mint", "5〜6枚"], ["egg", "数滴（任意）"]],
     method: "ロンドンドライジンを使い、氷と強くシェイク。冷やしたグラスに二重にこす",
     glass: "カクテルグラス",
     garnish: "ミントの枝",
@@ -1078,8 +1052,7 @@ const cocktails = [
   {
     name: "Hanky Panky",
     jp: "ハンキー・パンキー",
-    short: true,
-    recipe: [["gin", "41.5 ml"], ["sweet", "41.5 ml"], ["fernet", "7 ml"]],
+    recipe: [["gin", "45 ml"], ["sweet", "45 ml"], ["fernet", "7.5 ml"]],
     method: "氷とステアし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "オレンジピール",
@@ -1097,8 +1070,7 @@ const cocktails = [
   {
     name: "Cardinale",
     jp: "カルディナーレ",
-    short: true,
-    recipe: [["gin", "51.5 ml"], ["dry", "25.5 ml"], ["campari", "13 ml"]],
+    recipe: [["gin", "40 ml"], ["dry", "20 ml"], ["campari", "10 ml"]],
     method: "氷とステアし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "レモンピール",
@@ -1116,8 +1088,7 @@ const cocktails = [
   {
     name: "Monkey Gland",
     jp: "モンキー・グランド",
-    short: true,
-    recipe: [["gin", "34 ml"], ["orange", "34 ml"], ["absinthe", "11 ml"], ["grenadine", "11 ml"]],
+    recipe: [["gin", "45 ml"], ["orange", "45 ml"], ["absinthe", "大さじ1"], ["grenadine", "大さじ1"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "なし",
@@ -1150,8 +1121,7 @@ const cocktails = [
   {
     name: "Tuxedo",
     jp: "タキシード",
-    short: true,
-    recipe: [["gin", "42.5 ml"], ["dry", "42.5 ml"], ["maraschino", "3.5 ml"], ["absinthe", "1.5 ml"], ["orangeBitters", "3 dash"]],
+    recipe: [["gin", "30 ml"], ["dry", "30 ml"], ["maraschino", "1/2 バースプーン"], ["absinthe", "1/4 バースプーン"], ["orangeBitters", "3 dash"]],
     method: "オールドトムジンを使い、氷とステアして冷やしたグラスにこす",
     glass: "カクテルグラス",
     garnish: "チェリーとレモンピール",
@@ -1160,8 +1130,7 @@ const cocktails = [
   {
     name: "Porto Flip",
     jp: "ポート・フリップ",
-    short: true,
-    recipe: [["brandy", "19 ml"], ["port", "58 ml"], ["yolk", "13 ml"]],
+    recipe: [["brandy", "15 ml"], ["port", "45 ml"], ["yolk", "10 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "すりおろしたナツメグ",
@@ -1206,8 +1175,7 @@ const cocktails = [
   {
     name: "Illegal",
     jp: "イリーガル",
-    short: true,
-    recipe: [["mezcal", "26.5 ml"], ["overproof", "13 ml"], ["falernum", "13 ml"], ["maraschino", "4.5 ml"], ["lime", "20 ml"], ["sugar", "13 ml"], ["egg", "数滴（任意）"]],
+    recipe: [["mezcal", "30 ml"], ["overproof", "15 ml"], ["falernum", "15 ml"], ["maraschino", "1 バースプーン"], ["lime", "22.5 ml"], ["sugar", "15 ml"], ["egg", "数滴（任意）"]],
     method: "エスパディンメスカルとジャマイカ産ラムを使い、氷と強くシェイクして冷やしたグラスにこす",
     glass: "カクテルグラス",
     garnish: "なし",
@@ -1216,8 +1184,7 @@ const cocktails = [
   {
     name: "Mary Pickford",
     jp: "メアリー・ピックフォード",
-    short: true,
-    recipe: [["rum", "39.5 ml"], ["pineapple", "39.5 ml"], ["maraschino", "6.5 ml"], ["grenadine", "4.5 ml"]],
+    recipe: [["rum", "45 ml"], ["pineapple", "45 ml"], ["maraschino", "7.5 ml"], ["grenadine", "5 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "なし",
@@ -1271,8 +1238,7 @@ const cocktails = [
   {
     name: "Vieux Carré",
     jp: "ヴュー・カレ",
-    short: true,
-    recipe: [["rye", "28.5 ml"], ["cognac", "28.5 ml"], ["sweet", "28.5 ml"], ["ben", "4.5 ml"], ["pey", "2 dash"]],
+    recipe: [["rye", "30 ml"], ["cognac", "30 ml"], ["sweet", "30 ml"], ["ben", "1 バースプーン"], ["pey", "2 dash"]],
     method: "氷とステアし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "オレンジピールとマラスキーノチェリー",
@@ -1658,6 +1624,29 @@ function resetIngredients() {
   render();
 }
 
+let unit = "ml";
+
+function setUnit(value) {
+  unit = value;
+  for (const id of ["ml", "ratio"]) {
+    const button = document.getElementById(id);
+    button.classList.toggle("active", unit === id);
+    button.setAttribute("aria-pressed", String(unit === id));
+  }
+  render();
+}
+
+// Only mixed ml quantities participate. Keep dashes, spoonfuls and sides as written.
+function recipeParts(recipe) {
+  const ml = recipe.map(([, amount]) => /^\d+(?:\.\d+)? ml$/.test(amount) ? parseFloat(amount) : 0);
+  if (ml.filter(Boolean).length < 2) return [];
+  const precision = Math.max(...ml.map(n => (String(n).split(".")[1] || "").length));
+  const integers = ml.map(n => Math.round(n * 10 ** precision));
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const divisor = integers.reduce(gcd);
+  return integers.map(n => n / divisor);
+}
+
 function render() {
   let matches = [...cocktails];
   const selectedKeys = new Set(expandIngredients([...selected]));
@@ -1697,6 +1686,7 @@ function render() {
   document.getElementById("results").innerHTML =
     matches.length ? matches.map(c => {
 
+      const parts = unit === "ratio" ? recipeParts(c.recipe) : [];
       const missing = c.recipe
         .filter(([key, amount]) => !selectedKeys.has(key) && !amount.includes("任意") && amount !== "お好みで")
         .map(([key]) => materials[key][1]);
@@ -1706,19 +1696,20 @@ function render() {
           <h2>${c.name}</h2>
           <div class="japanese">${c.jp}</div>
 
-          ${c.recipe.map(([key, amount]) => `
+          ${parts.length ? `<div class="ratio">${parts.filter(Boolean).join(" : ")}</div>` : ""}
+          ${c.recipe.map(([key, amount], i) => `
             <div class="recipe">
               <span>${materials[key][1]}</span>
-              <span>${amount}</span>
+              <span>${parts[i] ? parts[i] + " 部" : amount}</span>
             </div>
           `).join("")}
 
           <div class="method">
             製法：${c.method}<br>
-            グラス：${c.glass}${c.short ? "（ショート・90 ml）" : ""}<br>
+            グラス：${c.glass}<br>
             ガーニッシュ：${c.garnish}<br>
             ${c.iba
-              ? `<a style="color:inherit" href="https://iba-world.com/iba-cocktail/${c.iba}/" target="_blank" rel="noopener">${c.short ? "IBA 公式の元配合" : "IBA 公式レシピ"} ↗</a>`
+              ? `<a style="color:inherit" href="https://iba-world.com/iba-cocktail/${c.iba}/" target="_blank" rel="noopener">IBA 公式レシピ ↗</a>`
               : c.source || "BAR INDEX レシピ"}
           </div>
 

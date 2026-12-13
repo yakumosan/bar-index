@@ -224,7 +224,12 @@ const materials = {
   calvados: ["Calvados", "カルヴァドス"],
   grenadine: ["Grenadine Syrup", "グレナデンシロップ"],
   pineapple: ["Pineapple Juice", "パイナップルジュース"],
-  coconut: ["Coconut Cream", "ココナッツクリーム"],
+  coconut: ["Coconut Syrup", "ココナッツシロップ"],
+  vanillaVodka: ["Vanilla Vodka", "バニラウォッカ"],
+  passionLiqueur: ["Passion Fruit Liqueur", "パッションフルーツリキュール"],
+  passionPuree: ["Passion Fruit Puree", "パッションフルーツピューレ"],
+  vanillaSugar: ["Vanilla Sugar", "バニラシュガー"],
+  chocolate: ["Chocolate Liqueur", "チョコレートリキュール"],
   prosecco: ["Prosecco", "プロセッコ"],
   aperol: ["Aperol", "アペロール"],
   cranberry: ["Cranberry Juice", "クランベリージュース"],
@@ -518,11 +523,11 @@ const cocktails = [
   {
     name: "Piña Colada",
     jp: "ピニャ・コラーダ",
-    recipe: [["rum", "50 ml"], ["coconut", "30 ml"], ["pineapple", "50 ml"]],
+    recipe: [["pineapple", "80 ml"], ["rum", "30 ml"], ["cream", "30 ml"], ["lime", "10 ml"], ["coconut", "25 ml"]],
     method: "氷と一緒にブレンダーにかけ、大きめのグラスに注いでストローを添える",
     glass: "ゴブレット",
     garnish: "パイナップルスライスとカクテルチェリー",
-    iba: "pina-colada"
+    source: "BAR INDEX レシピ"
   },
   {
     name: "Aperol Spritz",
@@ -628,6 +633,32 @@ const cocktails = [
     glass: "カクテルグラス",
     garnish: "レモンピール",
     iba: "vesper"
+  },
+  {
+    name: "Porn Star Martini",
+    jp: "ポーンスター・マティーニ",
+    short: true,
+    recipe: [
+      ["vanillaVodka", "37.5 ml"],
+      ["passionLiqueur", "15 ml"],
+      ["passionPuree", "37.5 ml"],
+      ["vanillaSugar", "1.5 バースプーン"],
+      ["champagne", "37.5 ml（別添え）"]
+    ],
+    method: "シャンパン以外を氷とシェイクし、冷やしたグラスに二重にこす。シャンパンは別のグラスに添える",
+    glass: "カクテルグラス",
+    garnish: "半分に切ったパッションフルーツに砂糖を振る",
+    iba: "porn-star-martini"
+  },
+  {
+    name: "Chocolate Martini",
+    jp: "チョコレート・マティーニ",
+    short: true,
+    recipe: [["vodka", "30 ml"], ["chocolate", "30 ml"], ["cream", "30 ml"]],
+    method: "氷としっかりシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "削ったチョコレート",
+    source: "BAR INDEX 参考配合"
   }
 ];
 
@@ -666,6 +697,10 @@ function setMode(value) {
 
 // Short names that can also mark a boundary in unspaced input.
 const ingredientAliases = {
+  vanillaVodka: ["ウォッカ", "vodka", "バニラ", "vanilla"],
+  passionLiqueur: ["パッション", "パッションフルーツ", "passion", "passion fruit"],
+  passionPuree: ["パッション", "パッションフルーツ", "passion", "passion fruit"],
+  chocolate: ["チョコ", "チョコレート", "chocolate"],
   scotch: ["スコッチ", "scotch", "ウイスキー", "ウィスキー", "whiskey", "whisky"],
   calvados: ["カルバドス"],
   grenadine: ["グレナデン", "グレナディン", "grenadine"],

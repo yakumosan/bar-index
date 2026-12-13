@@ -169,7 +169,8 @@ footer {
 <div id="ingredientPanel" hidden>
   <input id="ingredientSearch" type="search"
     placeholder="材料を探す"
-    oninput="renderIngredients()">
+    autocorrect="off" autocapitalize="none" spellcheck="false"
+    oninput="render()">
 
   <div id="ingredients"></div>
 
@@ -331,23 +332,21 @@ function setMode(value) {
   document.getElementById("ingredientTab")
     .classList.toggle("active", mode === "ingredient");
 
-  renderIngredients();
   render();
 }
 
-function renderIngredients() {
-  const query = normalize(
-    document.getElementById("ingredientSearch").value
-  );
+function renderIngredients(query) {
+  const matching = new Set();
+  const entries = Object.entries(materials);
+  for (const [key, names] of entries) {
+    if (names.some(name => normalize(name).includes(query))) {
+      matching.add(key);
+    }
+  }
 
   document.getElementById("ingredients").innerHTML =
-    Object.entries(materials)
-      .filter(([key, names]) =>
-        selected.has(key) ||
-        names.some(name =>
-          normalize(name).includes(query)
-        )
-      )
+    entries
+      .filter(([key]) => selected.has(key) || matching.has(key))
       .map(([key, names]) => `
         <button
           class="${selected.has(key) ? "active" : ""}"
@@ -355,6 +354,7 @@ function renderIngredients() {
           ${names[1]}
         </button>
       `).join("");
+  return matching;
 }
 
 function toggleIngredient(key) {
@@ -362,16 +362,15 @@ function toggleIngredient(key) {
     selected.delete(key);
   } else {
     selected.add(key);
+    ingredientSearch.value = "";
   }
 
-  renderIngredients();
   render();
 }
 
 function resetIngredients() {
   selected.clear();
-  document.getElementById("ingredientSearch").value = "";
-  renderIngredients();
+  ingredientSearch.value = "";
   render();
 }
 
@@ -388,20 +387,24 @@ function render() {
       normalize(c.jp).includes(query)
     );
 
-  } else if (selected.size > 0) {
+  } else {
+    const query = normalize(ingredientSearch.value);
+    const matching = renderIngredients(query);
+    if (query) {
+      matches = matches.filter(c =>
+        c.recipe.some(([key]) => matching.has(key))
+      );
+    }
 
-    matches = matches.filter(c =>
-      c.recipe.some(([key]) => selected.has(key))
-    );
+    if (selected.size) {
+      matches = matches.filter(c =>
+        c.recipe.some(([key]) => selected.has(key))
+      );
 
-    matches.sort((a, b) => {
       const score = c =>
-        c.recipe.filter(([key]) =>
-          selected.has(key)
-        ).length / c.recipe.length;
-
-      return score(b) - score(a);
-    });
+        c.recipe.filter(([key]) => selected.has(key)).length / c.recipe.length;
+      matches.sort((a, b) => score(b) - score(a));
+    }
   }
 
   document.getElementById("count").textContent =
@@ -448,7 +451,10 @@ const nameSearch = document.getElementById("search");
 nameSearch.addEventListener("compositionend", render);
 nameSearch.addEventListener("search", render);
 
-renderIngredients();
+const ingredientSearch = document.getElementById("ingredientSearch");
+ingredientSearch.addEventListener("compositionend", render);
+ingredientSearch.addEventListener("search", render);
+
 render();
 
 </script>

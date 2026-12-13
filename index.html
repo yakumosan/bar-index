@@ -246,7 +246,71 @@ const materials = {
   tabasco: ["Tabasco", "タバスコ"],
   salt: ["Celery Salt", "セロリソルト"],
   pepper: ["Pepper", "こしょう"],
-  lillet: ["Lillet Blanc", "リレ・ブラン"]
+  lillet: ["Lillet Blanc", "リレ・ブラン"],
+  peach: ["Peach Schnapps", "ピーチシュナップス"],
+  violet: ["Creme de Violette", "バイオレットリキュール"],
+  whitePeach: ["White Peach Puree", "白桃ピューレ"],
+  orangeBitters: ["Orange Bitters", "オレンジビターズ"],
+  blackberry: ["Creme de Mure", "ブラックベリーリキュール"],
+  jamaica: ["Jamaican Rum", "ジャマイカラム"],
+  martinique: ["Martinique Rum", "マルティニークラム"],
+  curacao: ["Orange Curacao", "オレンジキュラソー"],
+  orgeat: ["Orgeat Syrup", "オルジェーシロップ"],
+  brandy: ["Brandy", "ブランデー"],
+  absinthe: ["Absinthe", "アブサン"],
+  agua: ["Cuban Aguardiente", "キューバンアグアルディエンテ"],
+  rawHoney: ["Raw Honey", "はちみつ"],
+  water: ["Water", "水"],
+  falernum: ["Falernum", "ファレルナム"],
+  raspSyrup: ["Raspberry Syrup", "ラズベリーシロップ"],
+  seaSalt: ["Salt", "塩"],
+  pink: ["Pink Grapefruit Soda", "ピンクグレープフルーツソーダ"],
+  apricot: ["Apricot Brandy", "アプリコットブランデー"],
+  fernet: ["Fernet Branca", "フェルネットブランカ"],
+  darkRum: ["Dark Rum", "ダークラム"],
+  demSyrup: ["Demerara Syrup", "デメララシロップ"],
+  grape: ["Grapefruit Juice", "グレープフルーツジュース"],
+  nonino: ["Amaro Nonino", "アマーロノニーノ"],
+  irish: ["Irish Whiskey", "アイリッシュウイスキー"],
+  hot: ["Hot Coffee", "ホットコーヒー"],
+  agave: ["Agave Nectar", "アガベシロップ"],
+  profundo: ["Havana Club Profundo", "ハバナクラブ・プロフンド"],
+  smoky: ["Havana Club Smoky", "ハバナクラブ・スモーキー"],
+  amaretto: ["Amaretto", "アマレット"],
+  frangelico: ["Frangelico", "フランジェリコ"],
+  root: ["Fresh Ginger", "生姜"],
+  mezcal: ["Mezcal", "メスカル"],
+  yellow: ["Yellow Chartreuse", "イエローシャルトリューズ"],
+  whiteCacao: ["White Creme de Cacao", "ホワイトカカオリキュール"],
+  menthe: ["Green Creme de Menthe", "グリーンミントリキュール"],
+  basil: ["Italian Basil", "イタリアンバジル"],
+  gold: ["Gold Rum", "ゴールドラム"],
+  demRum: ["Demerara Rum", "デメラララム"],
+  donn: ["Donn’s Mix", "ドンズミックス"],
+  pernod: ["Pernod", "ペルノ"],
+  cube: ["Sugar Cube", "角砂糖"],
+  pey: ["Peychaud’s Bitters", "ペイショーズビターズ"],
+  islay: ["Islay Single Malt", "アイラモルト"],
+  red: ["Red Wine", "赤ワイン"],
+  grand: ["Grand Marnier", "グランマルニエ"],
+  flower: ["Orange Flower Water", "オレンジフラワーウォーター"],
+  vanilla: ["Vanilla Extract", "バニラエキストラクト"],
+  cherry: ["Cherry Sangue Morlacco", "チェリーリキュール"],
+  ben: ["Benedictine DOM", "ベネディクティン"],
+  port: ["Tawny Port", "トウニーポート"],
+  yolk: ["Egg Yolk", "卵黄"],
+  passion: ["Passion Fruit Syrup", "パッションフルーツシロップ"],
+  caneJuice: ["Sugar Cane Juice", "サトウキビジュース"],
+  peachBrandy: ["Peach Brandy", "ピーチブランデー"],
+  chunks: ["Pineapple Chunks", "カットパイナップル"],
+  spice: ["Allspice Dram", "オールスパイスドラム"],
+  overproof: ["Overproof White Rum", "オーバープルーフホワイトラム"],
+  cassis: ["Creme de Cassis", "カシスリキュール"],
+  spark: ["Sparkling Wine", "スパークリングワイン"],
+  pisco: ["Pisco", "ピスコ"],
+  white: ["Dry White Wine", "辛口白ワイン"],
+  clove: ["Cloves", "クローブ"],
+  rye: ["Rye Whiskey", "ライウイスキー"]
 };
 
 const cocktails = [
@@ -659,6 +723,549 @@ const cocktails = [
     glass: "カクテルグラス",
     garnish: "削ったチョコレート",
     source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Sex on the Beach",
+    jp: "セックス・オン・ザ・ビーチ",
+    recipe: [["vodka", "40 ml"], ["peach", "20 ml"], ["orange", "40 ml"], ["cranberry", "40 ml"]],
+    method: "氷を入れたグラスに材料を注ぎ、軽くステア",
+    glass: "ハイボールグラス",
+    garnish: "オレンジスライス半枚",
+    iba: "sex-on-the-beach"
+  },
+  {
+    name: "Aviation",
+    jp: "アビエーション",
+    short: true,
+    recipe: [["gin", "50.5 ml"], ["maraschino", "17 ml"], ["lemon", "17 ml"], ["violet", "5.5 ml"]],
+    method: "砕いた氷とシェイクし、冷やしたグラスにこす",
+    glass: "カクテルグラス",
+    garnish: "マラスキーノチェリー（任意）",
+    iba: "aviation"
+  },
+  {
+    name: "Long Island Iced Tea",
+    jp: "ロングアイランド・アイスティー",
+    recipe: [["vodka", "15 ml"], ["tequila", "15 ml"], ["rum", "15 ml"], ["gin", "15 ml"], ["cointreau", "15 ml"], ["lemon", "25 ml"], ["sugar", "30 ml"], ["cola", "適量"]],
+    method: "氷を入れてコーラ以外を合わせ、コーラで満たして軽くステア",
+    glass: "ハイボールグラス",
+    garnish: "レモンスライス（任意）",
+    iba: "long-island-iced-tea"
+  },
+  {
+    name: "Bellini",
+    jp: "ベリーニ",
+    recipe: [["prosecco", "100 ml"], ["whitePeach", "50 ml"]],
+    method: "氷と白桃ピューレにプロセッコを加え、軽くステアして冷やしたグラスにこす",
+    glass: "フルートグラス",
+    garnish: "なし",
+    iba: "bellini"
+  },
+  {
+    name: "Casino",
+    jp: "カジノ",
+    recipe: [["gin", "40 ml"], ["maraschino", "10 ml"], ["lemon", "10 ml"], ["orangeBitters", "2 dash"]],
+    method: "オールドトムジンを使い、氷とシェイクして氷入りのグラスにこす",
+    glass: "ロックグラス",
+    garnish: "レモンピールとマラスキーノチェリー",
+    iba: "casino"
+  },
+  {
+    name: "Bramble",
+    jp: "ブランブル",
+    recipe: [["gin", "50 ml"], ["lemon", "25 ml"], ["sugar", "12.5 ml"], ["blackberry", "15 ml"]],
+    method: "リキュール以外をシェイクし、砕いた氷に注ぐ。リキュールを上から回しかける",
+    glass: "ロックグラス",
+    garnish: "レモンスライスとブラックベリー（任意）",
+    iba: "bramble"
+  },
+  {
+    name: "Mai-Tai",
+    jp: "マイタイ",
+    recipe: [["jamaica", "30 ml"], ["martinique", "30 ml"], ["curacao", "15 ml"], ["orgeat", "15 ml"], ["lime", "30 ml"], ["sugar", "7.5 ml"]],
+    method: "ジャマイカ産アンバーラムと糖蜜由来のマルティニーク産ラムを使用。シェイクして氷ごと注ぐ",
+    glass: "ダブルロックグラス",
+    garnish: "パイナップル、ミント、ライムピール",
+    iba: "mai-tai"
+  },
+  {
+    name: "Brandy Crusta",
+    jp: "ブランデー・クラスタ",
+    short: true,
+    recipe: [["brandy", "55.5 ml"], ["maraschino", "8 ml"], ["curacao", "5.5 ml"], ["lemon", "16 ml"], ["sugar", "5 ml"], ["bitters", "2 dash"]],
+    method: "縁を柑橘で湿らせ砂糖を付ける。氷とステアし、皮を内側に沿わせたグラスにこす",
+    glass: "カクテルグラス",
+    garnish: "砂糖のリムと長いオレンジまたはレモンの皮",
+    iba: "brandy-crusta"
+  },
+  {
+    name: "Corpse Reviver #2",
+    jp: "コープス・リバイバー No.2",
+    short: true,
+    recipe: [["gin", "22.5 ml"], ["cointreau", "22.5 ml"], ["lillet", "22.5 ml"], ["lemon", "22.5 ml"], ["absinthe", "1 dash"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "オレンジピール",
+    iba: "corpse-reviver-2"
+  },
+  {
+    name: "Canchanchara",
+    jp: "カンチャンチャラ",
+    recipe: [["agua", "60 ml"], ["lime", "15 ml"], ["rawHoney", "15 ml"], ["water", "50 ml"]],
+    method: "はちみつ、水、果汁を溶き、器の内側に広げる。砕いた氷と酒を加えて底から混ぜる",
+    glass: "陶器のカップ",
+    garnish: "ライムのくし切り",
+    iba: "canchanchara"
+  },
+  {
+    name: "Chartreuse Swizzle",
+    jp: "シャルトリューズ・スウィズル",
+    recipe: [["chartreuse", "45 ml"], ["pineapple", "30 ml"], ["lime", "22.5 ml"], ["falernum", "15 ml"]],
+    method: "材料に粒氷を加え、スウィズルスティックでよく混ぜ、粒氷を足す",
+    glass: "ハイボールグラス",
+    garnish: "ミントとすりおろしたナツメグ",
+    iba: "chartreuse-swizzle"
+  },
+  {
+    name: "Dark ‘N’ Stormy",
+    jp: "ダーク・アンド・ストーミー",
+    recipe: [["darkRum", "60 ml"], ["ginger", "100 ml"]],
+    method: "氷入りのグラスにジンジャービアを注ぎ、ゴスリングスのラムを浮かべる",
+    glass: "ハイボールグラス",
+    garnish: "ライムのくし切りまたはスライス",
+    iba: "dark-n-stormy"
+  },
+  {
+    name: "Clover Club",
+    jp: "クローバー・クラブ",
+    short: true,
+    recipe: [["gin", "54 ml"], ["raspSyrup", "18 ml"], ["lemon", "18 ml"], ["egg", "数滴"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "ラズベリー",
+    iba: "clover-club"
+  },
+  {
+    name: "Paloma",
+    jp: "パローマ",
+    recipe: [["tequila", "50 ml"], ["lime", "5 ml"], ["seaSalt", "ひとつまみ"], ["pink", "100 ml"]],
+    method: "アガベ100%のテキーラにライム、氷、塩を加え、ソーダを注いで軽く混ぜる",
+    glass: "ハイボールグラス",
+    garnish: "ライムスライス",
+    iba: "paloma"
+  },
+  {
+    name: "Garibaldi",
+    jp: "ガリバルディ",
+    recipe: [["campari", "45 ml"], ["orange", "120 ml"]],
+    method: "氷入りのグラスにカンパリと搾りたてのオレンジ果汁を注ぐ",
+    glass: "ハイボールグラス",
+    garnish: "オレンジのくし切り",
+    iba: "garibaldi"
+  },
+  {
+    name: "Angel Face",
+    jp: "エンジェル・フェイス",
+    short: true,
+    recipe: [["gin", "30 ml"], ["apricot", "30 ml"], ["calvados", "30 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "なし",
+    iba: "angel-face"
+  },
+  {
+    name: "Between the Sheets",
+    jp: "ビトウィーン・ザ・シーツ",
+    short: true,
+    recipe: [["rum", "24.5 ml"], ["cognac", "24.5 ml"], ["triple", "24.5 ml"], ["lemon", "16.5 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "なし",
+    iba: "between-the-sheets"
+  },
+  {
+    name: "Fernandito",
+    jp: "フェルナンディート",
+    recipe: [["fernet", "50 ml"], ["cola", "適量"]],
+    method: "氷にフェルネットを注ぎ、コーラで満たして軽くステア",
+    glass: "ダブルロックグラス",
+    garnish: "なし",
+    iba: "fernandito"
+  },
+  {
+    name: "Jungle Bird",
+    jp: "ジャングル・バード",
+    recipe: [["darkRum", "45 ml"], ["campari", "22.5 ml"], ["pineapple", "45 ml"], ["lime", "15 ml"], ["demSyrup", "15 ml"]],
+    method: "ブラックストラップラムを使い、氷とシェイクして氷入りのグラスにこす",
+    glass: "ロックグラス",
+    garnish: "パイナップルのくし切り",
+    iba: "jungle-bird"
+  },
+  {
+    name: "Hemingway Special",
+    jp: "ヘミングウェイ・スペシャル",
+    short: true,
+    recipe: [["rum", "41.5 ml"], ["grape", "27.5 ml"], ["maraschino", "10.5 ml"], ["lime", "10.5 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "なし",
+    iba: "hemingway-special"
+  },
+  {
+    name: "Paper Plane",
+    jp: "ペーパー・プレーン",
+    short: true,
+    recipe: [["bourbon", "22.5 ml"], ["nonino", "22.5 ml"], ["aperol", "22.5 ml"], ["lemon", "22.5 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "なし",
+    iba: "paper-plane"
+  },
+  {
+    name: "Tequila Sunrise",
+    jp: "テキーラ・サンライズ",
+    recipe: [["tequila", "45 ml"], ["orange", "90 ml"], ["grenadine", "15 ml"]],
+    method: "氷にテキーラと果汁を注ぐ。グレナデンを静かに沈め、混ぜずに仕上げる",
+    glass: "ハイボールグラス",
+    garnish: "オレンジスライス半枚またはピール",
+    iba: "tequila-sunrise"
+  },
+  {
+    name: "Irish Coffee",
+    jp: "アイリッシュ・コーヒー",
+    recipe: [["irish", "50 ml"], ["hot", "120 ml"], ["cream", "50 ml"], ["cane", "小さじ1"]],
+    method: "温めたグラスにコーヒーを注ぎ、ウイスキーと砂糖を混ぜる。冷たいクリームをスプーンの背で浮かべる",
+    glass: "耐熱グラス",
+    garnish: "なし",
+    iba: "irish-coffee"
+  },
+  {
+    name: "Martinez",
+    jp: "マルティネス",
+    short: true,
+    recipe: [["gin", "42.5 ml"], ["sweet", "42.5 ml"], ["maraschino", "5 ml"], ["orangeBitters", "2 dash"]],
+    method: "ロンドンドライジンを使い、氷とステアして冷やしたグラスにこす",
+    glass: "カクテルグラス",
+    garnish: "レモンピール",
+    iba: "martinez"
+  },
+  {
+    name: "Tommy’s Margarita",
+    jp: "トミーズ・マルガリータ",
+    recipe: [["tequila", "60 ml"], ["lime", "30 ml"], ["agave", "30 ml"]],
+    method: "アガベ100%のテキーラを使い、氷とシェイクして氷入りのグラスにこす",
+    glass: "ロックグラス",
+    garnish: "ライムスライス",
+    iba: "tommys-margarita"
+  },
+  {
+    name: "IBA Tiki",
+    jp: "IBAティキ",
+    recipe: [["profundo", "30 ml"], ["smoky", "30 ml"], ["amaretto", "15 ml"], ["frangelico", "5 ml"], ["maraschino", "5滴"], ["passionPuree", "30 ml"], ["pineapple", "90 ml"], ["lime", "30 ml"], ["root", "薄切り1枚"]],
+    method: "生姜をつぶし、残りの材料と氷を加えて強くシェイク。粒氷入りのグラスにこす",
+    glass: "ティキグラス",
+    garnish: "柑橘と乾燥パイナップル",
+    iba: "iba-tiki"
+  },
+  {
+    name: "Naked and Famous",
+    jp: "ネイキッド・アンド・フェイマス",
+    short: true,
+    recipe: [["mezcal", "22.5 ml"], ["yellow", "22.5 ml"], ["aperol", "22.5 ml"], ["lime", "22.5 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "なし",
+    iba: "naked-and-famous"
+  },
+  {
+    name: "Grasshopper",
+    jp: "グラスホッパー",
+    short: true,
+    recipe: [["whiteCacao", "30 ml"], ["menthe", "30 ml"], ["cream", "30 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "ミントの葉（任意）",
+    iba: "grasshopper"
+  },
+  {
+    name: "Gin Basil Smash",
+    jp: "ジン・バジル・スマッシュ",
+    short: true,
+    recipe: [["gin", "51.5 ml"], ["lemon", "19.5 ml"], ["sugar", "19 ml"], ["basil", "10枚"]],
+    method: "氷と強くシェイクし、冷やしたグラスに注ぐ",
+    glass: "カクテルグラス",
+    garnish: "なし",
+    iba: "gin-basil-smash"
+  },
+  {
+    name: "Zombie",
+    jp: "ゾンビ",
+    recipe: [["jamaica", "45 ml"], ["gold", "45 ml"], ["demRum", "30 ml"], ["lime", "20 ml"], ["falernum", "15 ml"], ["donn", "15 ml"], ["grenadine", "5 ml"], ["bitters", "1 dash"], ["pernod", "6滴"]],
+    method: "ジャマイカ産ダークとプエルトリコ産ゴールドを使用。ドンズミックスは黄グレープフルーツ果汁2対シナモンシロップ1。砕いた氷170 gと数秒ブレンド",
+    glass: "ハイボールグラス",
+    garnish: "ミントの葉",
+    iba: "zombie"
+  },
+  {
+    name: "French Connection",
+    jp: "フレンチ・コネクション",
+    recipe: [["cognac", "35 ml"], ["amaretto", "35 ml"]],
+    method: "氷を入れたグラスに材料を注ぎ、軽くステア",
+    glass: "ロックグラス",
+    garnish: "なし",
+    iba: "french-connection"
+  },
+  {
+    name: "Sazerac",
+    jp: "サゼラック",
+    recipe: [["cognac", "50 ml"], ["absinthe", "10 ml"], ["cube", "1個"], ["pey", "2 dash"]],
+    method: "冷やしたグラスをアブサンでリンスし余分を捨てる。残りを氷とステアしてこす",
+    glass: "ロックグラス",
+    garnish: "レモンピール",
+    iba: "sazerac"
+  },
+  {
+    name: "Penicillin",
+    jp: "ペニシリン",
+    recipe: [["scotch", "60 ml"], ["islay", "7.5 ml"], ["lemon", "22.5 ml"], ["honey", "22.5 ml"], ["root", "薄切り2〜3枚"]],
+    method: "生姜をつぶし、アイラ以外を氷とシェイク。氷入りのグラスに二重にこし、ラガヴーリン16年を浮かべる",
+    glass: "ロックグラス",
+    garnish: "生姜の砂糖漬け",
+    iba: "penicillin"
+  },
+  {
+    name: "Mimosa",
+    jp: "ミモザ",
+    recipe: [["orange", "75 ml"], ["prosecco", "75 ml"]],
+    method: "果汁にプロセッコを静かに注ぎ、軽くステア",
+    glass: "フルートグラス",
+    garnish: "オレンジツイスト（任意）",
+    iba: "mimosa"
+  },
+  {
+    name: "New York Sour",
+    jp: "ニューヨーク・サワー",
+    recipe: [["rye", "60 ml"], ["sugar", "22.5 ml"], ["lemon", "30 ml"], ["egg", "数滴"], ["red", "15 ml"]],
+    method: "ライまたはバーボンを使う。ワイン以外を氷とシェイクし、氷入りのグラスにこす。赤ワインを浮かべる",
+    glass: "ロックグラス",
+    garnish: "柑橘のピールとチェリー",
+    iba: "new-york-sour"
+  },
+  {
+    name: "South Side",
+    jp: "サウスサイド",
+    short: true,
+    recipe: [["gin", "51.5 ml"], ["lemon", "25.5 ml"], ["sugar", "13 ml"], ["mint", "5〜6枚"], ["egg", "数滴（任意）"]],
+    method: "ロンドンドライジンを使い、氷と強くシェイク。冷やしたグラスに二重にこす",
+    glass: "カクテルグラス",
+    garnish: "ミントの枝",
+    iba: "south-side"
+  },
+  {
+    name: "Champagne Cocktail",
+    jp: "シャンパン・カクテル",
+    recipe: [["champagne", "90 ml"], ["cognac", "10 ml"], ["bitters", "2 dash"], ["grand", "数滴（任意）"], ["cube", "1個"]],
+    method: "角砂糖にビターズを染み込ませ、コニャックと好みでグランマルニエを加え、冷やしたシャンパンを注ぐ",
+    glass: "フルートグラス",
+    garnish: "オレンジピールとマラスキーノチェリー",
+    iba: "champagne-cocktail"
+  },
+  {
+    name: "Hanky Panky",
+    jp: "ハンキー・パンキー",
+    short: true,
+    recipe: [["gin", "41.5 ml"], ["sweet", "41.5 ml"], ["fernet", "7 ml"]],
+    method: "氷とステアし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "オレンジピール",
+    iba: "hanky-panky"
+  },
+  {
+    name: "Ramos Fizz",
+    jp: "ラモス・ジン・フィズ",
+    recipe: [["gin", "45 ml"], ["lime", "15 ml"], ["lemon", "15 ml"], ["sugar", "30 ml"], ["cream", "60 ml"], ["egg", "30 ml"], ["flower", "3 dash"], ["vanilla", "2滴"], ["soda", "適量"]],
+    method: "ソーダ以外を氷と2分シェイク。二重にこし、氷なしでさらに1分振る。グラスに注ぎソーダで仕上げる",
+    glass: "ハイボールグラス",
+    garnish: "なし",
+    iba: "ramos-fizz"
+  },
+  {
+    name: "Cardinale",
+    jp: "カルディナーレ",
+    short: true,
+    recipe: [["gin", "51.5 ml"], ["dry", "25.5 ml"], ["campari", "13 ml"]],
+    method: "氷とステアし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "レモンピール",
+    iba: "cardinale"
+  },
+  {
+    name: "Suffering Bastard",
+    jp: "サファリング・バスタード",
+    recipe: [["cognac", "30 ml"], ["gin", "30 ml"], ["lime", "15 ml"], ["bitters", "2 dash"], ["ginger", "適量"]],
+    method: "ジンジャービア以外をシェイクし、氷ごと注いでジンジャービアで満たす",
+    glass: "コリンズグラス",
+    garnish: "ミントの枝と好みでオレンジスライス",
+    iba: "suffering-bastard"
+  },
+  {
+    name: "Monkey Gland",
+    jp: "モンキー・グランド",
+    short: true,
+    recipe: [["gin", "34 ml"], ["orange", "34 ml"], ["absinthe", "11 ml"], ["grenadine", "11 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "なし",
+    iba: "monkey-gland"
+  },
+  {
+    name: "Singapore Sling",
+    jp: "シンガポール・スリング",
+    recipe: [["gin", "30 ml"], ["cherry", "15 ml"], ["cointreau", "7.5 ml"], ["ben", "7.5 ml"], ["pineapple", "120 ml"], ["lime", "15 ml"], ["grenadine", "10 ml"], ["bitters", "1 dash"]],
+    method: "チェリーはサングエ・モルラッコを使い、氷とシェイクしてこす",
+    glass: "ハリケーングラス",
+    garnish: "パイナップルとマラスキーノチェリー",
+    iba: "singapore-sling"
+  },
+  {
+    name: "Tuxedo",
+    jp: "タキシード",
+    short: true,
+    recipe: [["gin", "42.5 ml"], ["dry", "42.5 ml"], ["maraschino", "3.5 ml"], ["absinthe", "1.5 ml"], ["orangeBitters", "3 dash"]],
+    method: "オールドトムジンを使い、氷とステアして冷やしたグラスにこす",
+    glass: "カクテルグラス",
+    garnish: "チェリーとレモンピール",
+    iba: "tuxedo"
+  },
+  {
+    name: "Porto Flip",
+    jp: "ポート・フリップ",
+    short: true,
+    recipe: [["brandy", "19 ml"], ["port", "58 ml"], ["yolk", "13 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "すりおろしたナツメグ",
+    iba: "porto-flip"
+  },
+  {
+    name: "Don’s Special Daiquiri",
+    jp: "ドンズ・スペシャル・ダイキリ",
+    recipe: [["jamaica", "30 ml"], ["rum", "15 ml"], ["passion", "15 ml"], ["lime", "15 ml"], ["honey", "15 ml"]],
+    method: "ジャマイカ産ゴールドとキューバ産ラムを使う。砕いた氷と数秒ブレンドし、グラスに注いで氷を足す",
+    glass: "脚付きグラス",
+    garnish: "パッションフルーツ半個",
+    iba: "dons-special-daiquiri"
+  },
+  {
+    name: "Planters Punch",
+    jp: "プランターズ・パンチ",
+    recipe: [["jamaica", "45 ml"], ["lime", "15 ml"], ["caneJuice", "30 ml"]],
+    method: "グラスに直接注いで混ぜ、水や氷で濃さを調整する",
+    glass: "タンブラー",
+    garnish: "オレンジピール",
+    iba: "planters-punch"
+  },
+  {
+    name: "Missionary’s Downfall",
+    jp: "ミッショナリーズ・ダウンフォール",
+    recipe: [["rum", "30 ml"], ["peachBrandy", "15 ml"], ["lime", "15 ml"], ["honey", "30 ml"], ["mint", "10枚"], ["chunks", "3〜4切れ"]],
+    method: "砕いた氷半カップと滑らかにブレンドする",
+    glass: "大型クープグラス",
+    garnish: "ミントの枝とパイナップルスライス",
+    iba: "missionarys-downfall"
+  },
+  {
+    name: "Three Dots and a Dash",
+    jp: "スリー・ドッツ・アンド・ア・ダッシュ",
+    recipe: [["martinique", "45 ml"], ["aged", "15 ml"], ["falernum", "7.5 ml"], ["spice", "7.5 ml"], ["lime", "15 ml"], ["orange", "15 ml"], ["honey", "15 ml"], ["bitters", "2 dash"]],
+    method: "マルティニーク産アグリコールと熟成ブレンドラムを使用。砕いた氷約340 gと短くブレンドし、注いで氷を足す",
+    glass: "脚付きグラス",
+    garnish: "チェリー3粒と長方形のパイナップル",
+    iba: "three-dots-and-a-dash"
+  },
+  {
+    name: "Illegal",
+    jp: "イリーガル",
+    short: true,
+    recipe: [["mezcal", "26.5 ml"], ["overproof", "13 ml"], ["falernum", "13 ml"], ["maraschino", "4.5 ml"], ["lime", "20 ml"], ["sugar", "13 ml"], ["egg", "数滴（任意）"]],
+    method: "エスパディンメスカルとジャマイカ産ラムを使い、氷と強くシェイクして冷やしたグラスにこす",
+    glass: "カクテルグラス",
+    garnish: "なし",
+    iba: "illegal"
+  },
+  {
+    name: "Mary Pickford",
+    jp: "メアリー・ピックフォード",
+    short: true,
+    recipe: [["rum", "39.5 ml"], ["pineapple", "39.5 ml"], ["maraschino", "6.5 ml"], ["grenadine", "4.5 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "なし",
+    iba: "mary-pickford"
+  },
+  {
+    name: "Russian Spring Punch",
+    jp: "ロシアン・スプリング・パンチ",
+    recipe: [["vodka", "25 ml"], ["lemon", "25 ml"], ["cassis", "15 ml"], ["sugar", "10 ml"], ["spark", "適量"]],
+    method: "ワイン以外をシェイクして氷入りのグラスにこし、スパークリングワインで満たす",
+    glass: "ハイボールグラス",
+    garnish: "ブラックベリーと好みでレモンスライス",
+    iba: "russian-spring-punch"
+  },
+  {
+    name: "Pisco Punch",
+    jp: "ピスコ・パンチ",
+    recipe: [["pisco", "60 ml"], ["pineapple", "22.5 ml"], ["sugar", "15 ml"], ["lemon", "15 ml"], ["white", "30 ml"], ["clove", "3粒"]],
+    method: "シロップとクローブを軽くつぶす。ワイン以外を氷とシェイクして二重にこし、白ワインを加えて軽く混ぜる",
+    glass: "ゴブレット",
+    garnish: "なし",
+    iba: "pisco-punch"
+  },
+  {
+    name: "Kir",
+    jp: "キール",
+    recipe: [["white", "90 ml"], ["cassis", "10 ml"]],
+    method: "カシスに辛口白ワインを注ぐ",
+    glass: "ワイングラス",
+    garnish: "なし",
+    iba: "kir"
+  },
+  {
+    name: "Grand Margarita",
+    jp: "グラン・マルガリータ",
+    recipe: [["tequila", "45 ml"], ["grand", "30 ml"], ["lime", "15 ml"]],
+    method: "グラスの縁に海塩を付ける。アガベ100%のテキーラを使い、氷と10秒強くシェイクして氷入りのグラスにこす",
+    glass: "ロックグラス",
+    garnish: "ライムスライスと塩のリム",
+    iba: "grand-margarita"
+  },
+  {
+    name: "Pisco Sour",
+    jp: "ピスコ・サワー",
+    recipe: [["pisco", "60 ml"], ["lemon", "30 ml"], ["sugar", "20 ml"], ["egg", "1個分"]],
+    method: "氷とよくシェイクし、冷やしたグラスにこす",
+    glass: "ゴブレット",
+    garnish: "泡の上にアマルゴビターズを数滴",
+    iba: "pisco-sour"
+  },
+  {
+    name: "Vieux Carré",
+    jp: "ヴュー・カレ",
+    short: true,
+    recipe: [["rye", "28.5 ml"], ["cognac", "28.5 ml"], ["sweet", "28.5 ml"], ["ben", "4.5 ml"], ["pey", "2 dash"]],
+    method: "氷とステアし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "オレンジピールとマラスキーノチェリー",
+    iba: "vieux-carre"
+  },
+  {
+    name: "Horse’s Neck",
+    jp: "ホーセズ・ネック",
+    recipe: [["cognac", "40 ml"], ["ale", "120 ml"], ["bitters", "1ダッシュ（任意）"]],
+    method: "氷にコニャックとジンジャーエールを注ぎ、軽く混ぜて好みでビターズを加える",
+    glass: "ハイボールグラス",
+    garnish: "レモン1個分の皮をらせん状にむく",
+    iba: "horses-neck"
   }
 ];
 
@@ -670,11 +1277,12 @@ function normalize(value) {
     .toLowerCase()
     .replace(/[ぁ-ゖ]/g, kana => String.fromCharCode(kana.charCodeAt(0) + 0x60))
     .replace(/ñ/g, "n")
+    .replace(/é/g, "e")
     .replace(/ピニャ/g, "ピナ")
     .replace(/ベスパ/g, "ヴェスパ")
     .replace(/アレクサンダ/g, "アレキサンダ")
     .replace(/ブラッディマリ/g, "ブラッディメアリ")
-    .replace(/[’']/g, "")
+    .replace(/[‘’']/g, "")
     .replace(/[\s・ー-]/g, "");
 }
 
@@ -698,6 +1306,55 @@ function setMode(value) {
 
 // Short names that can also mark a boundary in unspaced input.
 const ingredientAliases = {
+  peach: ["ピーチ", "peach"],
+  violet: ["すみれ", "バイオレット", "violet"],
+  whitePeach: ["はくとうぴゅーれ", "はくとう", "もも", "ピーチ", "peach"],
+  orangeBitters: ["ビターズ", "bitters"],
+  blackberry: ["ミュール", "ブラックベリー", "blackberry"],
+  jamaica: ["ラム", "rum"],
+  martinique: ["ラム", "rum"],
+  curacao: ["キュラソー", "curacao"],
+  orgeat: ["オルジェー", "アーモンド", "orgeat"],
+  rawHoney: ["蜂蜜", "honey"],
+  water: ["みず"],
+  raspSyrup: ["ラズベリー", "raspberry"],
+  seaSalt: ["しお"],
+  pink: ["グレープフルーツソーダ"],
+  apricot: ["アプリコット", "apricot"],
+  fernet: ["フェルネット", "fernet"],
+  darkRum: ["ラム", "rum"],
+  grape: ["グレープフルーツ", "グレフル", "grapefruit"],
+  nonino: ["アマーロ", "ノニーノ"],
+  irish: ["アイリッシュ", "irish", "ウイスキー", "ウィスキー", "whisky", "whiskey"],
+  hot: ["コーヒー", "coffee"],
+  agave: ["アガベ", "agave"],
+  profundo: ["ラム", "rum"],
+  smoky: ["ラム", "rum"],
+  root: ["しょうが", "ジンジャー", "ginger"],
+  yellow: ["シャルトリューズ", "chartreuse", "シャルトリューズジョーヌ"],
+  whiteCacao: ["カカオ", "cacao"],
+  menthe: ["ミントリキュール"],
+  basil: ["バジル", "basil"],
+  gold: ["ラム", "rum"],
+  demRum: ["ラム", "rum"],
+  cube: ["かくざとう", "砂糖", "さとう", "sugar"],
+  pey: ["ビターズ", "bitters"],
+  islay: ["アイラ", "islay", "ウイスキー", "ウィスキー", "whisky", "whiskey"],
+  red: ["あかわいん", "ワイン", "wine"],
+  vanilla: ["バニラ", "vanilla"],
+  cherry: ["チェリー", "cherry"],
+  ben: ["benedictine"],
+  port: ["ポートワイン", "port"],
+  yolk: ["らんおう"],
+  passion: ["パッション", "パッションフルーツ", "passion", "passion fruit"],
+  peachBrandy: ["ピーチ", "peach"],
+  chunks: ["パイン", "パイナップル", "pineapple"],
+  overproof: ["ラム", "rum"],
+  cassis: ["カシス", "cassis"],
+  spark: ["スパークリング", "sparkling", "ワイン", "wine"],
+  pisco: ["ブランデー", "brandy"],
+  white: ["からくちしろわいん", "しろわいん", "白ワイン", "ワイン", "wine"],
+  rye: ["ライ", "rye", "ウイスキー", "ウィスキー", "whisky", "whiskey"],
   cognac: ["ブランデー", "brandy"],
   calvados: ["ブランデー", "brandy"],
   vanillaVodka: ["ウォッカ", "vodka", "バニラ", "vanilla"],
@@ -780,10 +1437,10 @@ function ingredientGroups(value) {
 const baseSpirits = {
   gin: { label: "ジン", keys: ["gin"] },
   vodkaBase: { label: "ウォッカ", keys: ["vodka", "vanillaVodka"] },
-  rumBase: { label: "ラム", keys: ["rum", "aged"] },
+  rumBase: { label: "ラム", keys: ["rum", "aged", "jamaica", "martinique", "darkRum", "profundo", "smoky", "gold", "demRum", "overproof"] },
   tequila: { label: "テキーラ", keys: ["tequila"] },
-  whiskeyBase: { label: "ウイスキー", keys: ["whiskey", "bourbon", "scotch"] },
-  brandyBase: { label: "ブランデー", keys: ["cognac", "calvados"] }
+  whiskeyBase: { label: "ウイスキー", keys: ["whiskey", "bourbon", "scotch", "rye", "irish", "islay"] },
+  brandyBase: { label: "ブランデー", keys: ["cognac", "calvados", "brandy", "pisco"] }
 };
 
 function matchesSelection(key) {

@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>BAR INDEX</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #101110;
+  color: #eeeeea;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 32px 20px;
+}
+
+h1 {
+  font-size: 32px;
+  letter-spacing: 5px;
+  font-weight: 400;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #92928b;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 36px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 13px 16px;
+  border: 1px solid #41423e;
+  border-radius: 8px;
+  background: transparent;
+  color: #ddddda;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tabs button {
+  flex: 1;
+}
+
+button.active {
+  background: #dedbd0;
+  color: #151515;
+  border-color: #dedbd0;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #41423e;
+  border-radius: 8px;
+  background: #1c1d1b;
+  color: white;
+  font-size: 16px;
+}
+
+#ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.card {
+  background: #191a18;
+  border: 1px solid #30312d;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 14px;
+}
+
+.card h2 {
+  font-size: 23px;
+  font-weight: 400;
+  margin: 0 0 5px;
+}
+
+.japanese {
+  color: #a6a69e;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.recipe {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #30312d;
+  font-size: 14px;
+}
+
+.method {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #b9b9b0;
+  line-height: 1.8;
+}
+
+.missing {
+  color: #c9aa76;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+#count {
+  color: #92928b;
+  font-size: 12px;
+  margin: 24px 0 14px;
+}
+
+footer {
+  text-align: center;
+  color: #777870;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 40px;
+}
+
+[hidden] {
+  display: none !important;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>BAR INDEX</h1>
+<div class="subtitle">COCKTAIL RECIPE DATABASE</div>
+
+<div class="tabs">
+  <button id="nameTab" class="active"
+    onclick="setMode('name')">
+    カクテル名検索
+  </button>
+
+  <button id="ingredientTab"
+    onclick="setMode('ingredient')">
+    材料から検索
+  </button>
+</div>
+
+<div id="namePanel">
+  <input id="search" type="search"
+    placeholder="例：Martini / マティーニ"
+    oninput="render()">
+</div>
+
+<div id="ingredientPanel" hidden>
+  <input id="ingredientSearch" type="search"
+    placeholder="材料を探す"
+    oninput="renderIngredients()">
+
+  <div id="ingredients"></div>
+
+  <button onclick="resetIngredients()"
+    style="margin-top:15px">
+    選択をリセット
+  </button>
+</div>
+
+<div id="count"></div>
+<div id="results"></div>
+
+<footer>BAR INDEX — VERSION 0.1</footer>
+
+</main>
+
+<script>
+
+const materials = {
+  gin: ["Gin", "ジン"],
+  vodka: ["Vodka", "ウォッカ"],
+  rum: ["White Rum", "ホワイトラム"],
+  tequila: ["Tequila", "テキーラ"],
+  whiskey: ["Whiskey", "ウイスキー"],
+  campari: ["Campari", "カンパリ"],
+  sweet: ["Sweet Vermouth", "スイートベルモット"],
+  dry: ["Dry Vermouth", "ドライベルモット"],
+  cointreau: ["Cointreau", "コアントロー"],
+  lime: ["Lime Juice", "ライムジュース"],
+  lemon: ["Lemon Juice", "レモンジュース"],
+  sugar: ["Sugar Syrup", "シュガーシロップ"],
+  bitters: ["Angostura Bitters", "アンゴスチュラビターズ"],
+  soda: ["Soda", "ソーダ"]
+};
+
+const cocktails = [
+  {
+    name: "Martini",
+    jp: "マティーニ",
+    recipe: [
+      ["gin", "60 ml"],
+      ["dry", "10 ml"]
+    ],
+    method: "ステア",
+    glass: "カクテルグラス"
+  },
+  {
+    name: "Negroni",
+    jp: "ネグローニ",
+    recipe: [
+      ["gin", "30 ml"],
+      ["campari", "30 ml"],
+      ["sweet", "30 ml"]
+    ],
+    method: "ステア",
+    glass: "ロックグラス"
+  },
+  {
+    name: "Daiquiri",
+    jp: "ダイキリ",
+    recipe: [
+      ["rum", "60 ml"],
+      ["lime", "25 ml"],
+      ["sugar", "15 ml"]
+    ],
+    method: "シェイク",
+    glass: "カクテルグラス"
+  },
+  {
+    name: "Margarita",
+    jp: "マルガリータ",
+    recipe: [
+      ["tequila", "50 ml"],
+      ["cointreau", "20 ml"],
+      ["lime", "15 ml"]
+    ],
+    method: "シェイク",
+    glass: "カクテルグラス"
+  },
+  {
+    name: "Manhattan",
+    jp: "マンハッタン",
+    recipe: [
+      ["whiskey", "50 ml"],
+      ["sweet", "20 ml"],
+      ["bitters", "2 dash"]
+    ],
+    method: "ステア",
+    glass: "カクテルグラス"
+  },
+  {
+    name: "Old Fashioned",
+    jp: "オールドファッションド",
+    recipe: [
+      ["whiskey", "60 ml"],
+      ["sugar", "5 ml"],
+      ["bitters", "2 dash"]
+    ],
+    method: "ステア",
+    glass: "ロックグラス"
+  },
+  {
+    name: "Gimlet",
+    jp: "ギムレット",
+    recipe: [
+      ["gin", "60 ml"],
+      ["lime", "20 ml"],
+      ["sugar", "10 ml"]
+    ],
+    method: "シェイク",
+    glass: "カクテルグラス"
+  },
+  {
+    name: "Tom Collins",
+    jp: "トムコリンズ",
+    recipe: [
+      ["gin", "45 ml"],
+      ["lemon", "30 ml"],
+      ["sugar", "15 ml"],
+      ["soda", "適量"]
+    ],
+    method: "ソーダ以外をシェイクし、ソーダで満たす",
+    glass: "コリンズグラス"
+  },
+  {
+    name: "Kamikaze",
+    jp: "カミカゼ",
+    recipe: [
+      ["vodka", "30 ml"],
+      ["cointreau", "30 ml"],
+      ["lime", "30 ml"]
+    ],
+    method: "シェイク",
+    glass: "カクテルグラス"
+  }
+];
+
+let mode = "name";
+let selected = new Set();
+
+function normalize(value) {
+  return value.normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\s・ー-]/g, "");
+}
+
+function setMode(value) {
+  mode = value;
+
+  document.getElementById("namePanel").hidden =
+    mode !== "name";
+
+  document.getElementById("ingredientPanel").hidden =
+    mode !== "ingredient";
+
+  document.getElementById("nameTab")
+    .classList.toggle("active", mode === "name");
+
+  document.getElementById("ingredientTab")
+    .classList.toggle("active", mode === "ingredient");
+
+  renderIngredients();
+  render();
+}
+
+function renderIngredients() {
+  const query = normalize(
+    document.getElementById("ingredientSearch").value
+  );
+
+  document.getElementById("ingredients").innerHTML =
+    Object.entries(materials)
+      .filter(([key, names]) =>
+        selected.has(key) ||
+        names.some(name =>
+          normalize(name).includes(query)
+        )
+      )
+      .map(([key, names]) => `
+        <button
+          class="${selected.has(key) ? "active" : ""}"
+          onclick="toggleIngredient('${key}')">
+          ${names[1]}
+        </button>
+      `).join("");
+}
+
+function toggleIngredient(key) {
+  if (selected.has(key)) {
+    selected.delete(key);
+  } else {
+    selected.add(key);
+  }
+
+  renderIngredients();
+  render();
+}
+
+function resetIngredients() {
+  selected.clear();
+  document.getElementById("ingredientSearch").value = "";
+  renderIngredients();
+  render();
+}
+
+function render() {
+  let matches = [...cocktails];
+
+  if (mode === "name") {
+    const query = normalize(
+      document.getElementById("search").value
+    );
+
+    matches = matches.filter(c =>
+      normalize(c.name).includes(query) ||
+      normalize(c.jp).includes(query)
+    );
+
+  } else if (selected.size > 0) {
+
+    matches = matches.filter(c =>
+      c.recipe.some(([key]) => selected.has(key))
+    );
+
+    matches.sort((a, b) => {
+      const score = c =>
+        c.recipe.filter(([key]) =>
+          selected.has(key)
+        ).length / c.recipe.length;
+
+      return score(b) - score(a);
+    });
+  }
+
+  document.getElementById("count").textContent =
+    `${matches.length} COCKTAILS`;
+
+  document.getElementById("results").innerHTML =
+    matches.length ? matches.map(c => {
+
+      const missing = c.recipe
+        .filter(([key]) => !selected.has(key))
+        .map(([key]) => materials[key][1]);
+
+      return `
+        <article class="card">
+          <h2>${c.name}</h2>
+          <div class="japanese">${c.jp}</div>
+
+          ${c.recipe.map(([key, amount]) => `
+            <div class="recipe">
+              <span>${materials[key][1]}</span>
+              <span>${amount}</span>
+            </div>
+          `).join("")}
+
+          <div class="method">
+            製法：${c.method}<br>
+            グラス：${c.glass}
+          </div>
+
+          ${mode === "ingredient" && selected.size
+            ? `<p class="missing">
+                ${missing.length
+                  ? "未選択の材料：" + missing.join("、")
+                  : "必要な材料が揃っています"}
+              </p>`
+            : ""}
+
+        </article>
+      `;
+    }).join("") : "<p>該当するカクテルがありません。</p>";
+}
+
+renderIngredients();
+render();
+
+</script>
+</body>
+</html>

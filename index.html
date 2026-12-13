@@ -1278,6 +1278,7 @@ function normalize(value) {
     .replace(/[ぁ-ゖ]/g, kana => String.fromCharCode(kana.charCodeAt(0) + 0x60))
     .replace(/ñ/g, "n")
     .replace(/é/g, "e")
+    .replace(/スウィ/g, "スイ")
     .replace(/ピニャ/g, "ピナ")
     .replace(/ベスパ/g, "ヴェスパ")
     .replace(/アレクサンダ/g, "アレキサンダ")

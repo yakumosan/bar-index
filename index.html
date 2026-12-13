@@ -311,7 +311,11 @@ const materials = {
   pisco: ["Pisco", "ピスコ"],
   white: ["Dry White Wine", "辛口白ワイン"],
   clove: ["Cloves", "クローブ"],
-  rye: ["Rye Whiskey", "ライウイスキー"]
+  rye: ["Rye Whiskey", "ライウイスキー"],
+  tonic: ["Tonic Water", "トニックウォーター"],
+  oolong: ["Oolong Tea", "ウーロン茶"],
+  milk: ["Milk", "牛乳"],
+  beer: ["Beer", "ビール"]
 };
 
 const cocktails = [
@@ -1282,6 +1286,146 @@ const cocktails = [
     glass: "ハイボールグラス",
     garnish: "レモン1個分の皮をらせん状にむく",
     iba: "horses-neck"
+  },
+  {
+    name: "Bulldog",
+    jp: "ブルドッグ",
+    recipe: [["vodka", "45 ml"], ["grape", "120 ml"]],
+    method: "ビルド。氷を入れたグラスに酒と果汁を注ぎ、底から軽く混ぜる",
+    glass: "タンブラー",
+    garnish: "グレープフルーツのくし切り（任意）",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Operator",
+    jp: "オペレーター",
+    recipe: [["white", "90 ml"], ["lemon", "5 ml"], ["ale", "90 ml"]],
+    method: "ビルド。氷入りのグラスに炭酸以外の材料を入れ、冷やした炭酸飲料を静かに注いで軽く混ぜる",
+    glass: "タンブラー",
+    garnish: "レモンスライス",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Kitty",
+    jp: "キティ",
+    recipe: [["red", "90 ml"], ["ale", "90 ml"]],
+    method: "ビルド。氷入りのグラスに炭酸以外の材料を入れ、冷やした炭酸飲料を静かに注いで軽く混ぜる",
+    glass: "タンブラー",
+    garnish: "レモンスライス（任意）",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Kir Royal",
+    jp: "キール・ロワイヤル",
+    aliases: ["Kir Royale", "キールロワイアル", "キールロイヤル"],
+    recipe: [["cassis", "10 ml"], ["champagne", "90 ml"]],
+    method: "ビルド。冷やしたグラスにカシスを入れ、シャンパンをゆっくり注ぐ",
+    glass: "フルートグラス",
+    garnish: "なし",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Gin and Tonic",
+    jp: "ジン・トニック",
+    aliases: ["Gin & Tonic", "Gin Tonic"],
+    recipe: [["gin", "45 ml"], ["tonic", "120 ml"]],
+    method: "ビルド。氷入りのグラスに炭酸以外の材料を入れ、冷やした炭酸飲料を静かに注いで軽く混ぜる",
+    glass: "タンブラー",
+    garnish: "ライムのくし切り",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Gin Buck",
+    jp: "ジン・バック",
+    recipe: [["gin", "45 ml"], ["lemon", "15 ml"], ["ale", "120 ml"]],
+    method: "ビルド。氷入りのグラスに炭酸以外の材料を入れ、冷やした炭酸飲料を静かに注いで軽く混ぜる",
+    glass: "タンブラー",
+    garnish: "レモンスライス",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Screwdriver",
+    jp: "スクリュードライバー",
+    recipe: [["vodka", "45 ml"], ["orange", "120 ml"]],
+    method: "ビルド。氷を入れたグラスに酒と果汁を注ぎ、底から軽く混ぜる",
+    glass: "タンブラー",
+    garnish: "オレンジスライス",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Salty Dog",
+    jp: "ソルティ・ドッグ",
+    aliases: ["ソルティードッグ"],
+    recipe: [["vodka", "45 ml"], ["grape", "120 ml"]],
+    method: "ビルド。グラスの縁を果汁で湿らせて塩を付ける。氷を入れ、ウォッカと果汁を注いで軽く混ぜる",
+    glass: "タンブラー",
+    garnish: "塩のリム",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Cassis Orange",
+    jp: "カシスオレンジ",
+    recipe: [["cassis", "30 ml"], ["orange", "120 ml"]],
+    method: "ビルド。氷を入れたグラスに酒と果汁を注ぎ、底から軽く混ぜる",
+    glass: "タンブラー",
+    garnish: "オレンジスライス",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Cassis Soda",
+    jp: "カシスソーダ",
+    recipe: [["cassis", "30 ml"], ["soda", "120 ml"]],
+    method: "ビルド。氷入りのグラスに炭酸以外の材料を入れ、冷やした炭酸飲料を静かに注いで軽く混ぜる",
+    glass: "タンブラー",
+    garnish: "レモンのくし切り",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Cassis Oolong",
+    jp: "カシスウーロン",
+    recipe: [["cassis", "30 ml"], ["oolong", "120 ml"]],
+    method: "ビルド。氷入りのグラスにカシスと冷たいウーロン茶を注ぎ、底から軽く混ぜる",
+    glass: "タンブラー",
+    garnish: "なし",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Fuzzy Navel",
+    jp: "ファジーネーブル",
+    recipe: [["peach", "30 ml"], ["orange", "120 ml"]],
+    method: "ビルド。氷を入れたグラスに酒と果汁を注ぎ、底から軽く混ぜる",
+    glass: "タンブラー",
+    garnish: "オレンジスライス",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Peach Oolong",
+    jp: "ピーチウーロン",
+    aliases: ["レゲエパンチ", "Reggae Punch"],
+    recipe: [["peach", "30 ml"], ["oolong", "120 ml"]],
+    method: "ビルド。氷入りのグラスにピーチリキュールと冷たいウーロン茶を注ぎ、軽く混ぜる",
+    glass: "タンブラー",
+    garnish: "なし",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Kahlúa Milk",
+    jp: "カルーアミルク",
+    aliases: ["Kahlua Milk"],
+    recipe: [["coffee", "30 ml"], ["milk", "90 ml"]],
+    method: "ビルド。氷入りのグラスにカルーアと冷たい牛乳を注ぎ、均一になるまで混ぜる",
+    glass: "ロックグラス",
+    garnish: "なし",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Shandy Gaff",
+    jp: "シャンディガフ",
+    recipe: [["ale", "100 ml"], ["beer", "100 ml"]],
+    method: "ビルド。冷やしたグラスにジンジャーエールを注ぎ、ビールを泡立てすぎないように加える",
+    glass: "ビアグラス",
+    garnish: "なし",
+    source: "BAR INDEX 参考配合"
   }
 ];
 
@@ -1323,7 +1467,10 @@ function setMode(value) {
 
 // Short names that can also mark a boundary in unspaced input.
 const ingredientAliases = {
-  peach: ["ピーチ", "peach"],
+  tonic: ["トニック", "tonic"],
+  oolong: ["烏龍茶", "うーろんちゃ", "ウーロン", "oolong"],
+  milk: ["みるく", "ぎゅうにゅう"],
+  peach: ["ピーチ", "peach", "ピーチリキュール", "peach liqueur"],
   violet: ["すみれ", "バイオレット", "violet"],
   whitePeach: ["はくとうぴゅーれ", "はくとう", "もも", "ピーチ", "peach"],
   orangeBitters: ["ビターズ", "bitters"],
@@ -1506,7 +1653,8 @@ function render() {
 
     matches = matches.filter(c =>
       normalize(c.name).includes(query) ||
-      normalize(c.jp).includes(query)
+      normalize(c.jp).includes(query) ||
+      c.aliases?.some(alias => normalize(alias).includes(query))
     );
 
   } else {

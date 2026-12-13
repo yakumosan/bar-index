@@ -218,17 +218,38 @@ const materials = {
   cola: ["Cola", "コーラ"],
   ginger: ["Ginger Beer", "ジンジャービア"],
   champagne: ["Champagne", "シャンパン"],
-  egg: ["Egg White", "卵白"]
+  egg: ["Egg White", "卵白"],
+  scotch: ["Scotch Whisky", "スコッチウイスキー"],
+  drambuie: ["Drambuie", "ドランブイ"],
+  calvados: ["Calvados", "カルヴァドス"],
+  grenadine: ["Grenadine Syrup", "グレナデンシロップ"],
+  pineapple: ["Pineapple Juice", "パイナップルジュース"],
+  coconut: ["Coconut Cream", "ココナッツクリーム"],
+  prosecco: ["Prosecco", "プロセッコ"],
+  aperol: ["Aperol", "アペロール"],
+  cranberry: ["Cranberry Juice", "クランベリージュース"],
+  raspberry: ["Raspberry Liqueur", "ラズベリーリキュール"],
+  ale: ["Ginger Ale", "ジンジャーエール"],
+  tea: ["Black Tea Liqueur", "紅茶リキュール"],
+  chartreuse: ["Green Chartreuse", "グリーンシャルトリューズ"],
+  maraschino: ["Maraschino", "マラスキーノ"],
+  aged: ["Aged Rum", "熟成ラム"],
+  cacao: ["Brown Creme de Cacao", "カカオリキュール（ブラウン）"],
+  cream: ["Fresh Cream", "生クリーム"],
+  tomato: ["Tomato Juice", "トマトジュース"],
+  sauce: ["Worcestershire Sauce", "ウスターソース"],
+  tabasco: ["Tabasco", "タバスコ"],
+  salt: ["Celery Salt", "セロリソルト"],
+  pepper: ["Pepper", "こしょう"],
+  lillet: ["Lillet Blanc", "リレ・ブラン"]
 };
 
 const cocktails = [
   {
     name: "Martini",
     jp: "マティーニ",
-    recipe: [
-      ["gin", "60 ml"],
-      ["dry", "10 ml"]
-    ],
+    short: true,
+    recipe: [["gin", "77 ml"], ["dry", "13 ml"]],
     method: "ステア",
     garnish: "レモンピールの香りを移す、またはグリーンオリーブ",
     glass: "カクテルグラス"
@@ -248,11 +269,8 @@ const cocktails = [
   {
     name: "Daiquiri",
     jp: "ダイキリ",
-    recipe: [
-      ["rum", "60 ml"],
-      ["lime", "25 ml"],
-      ["sugar", "15 ml"]
-    ],
+    short: true,
+    recipe: [["rum", "54 ml"], ["lime", "22.5 ml"], ["sugar", "13.5 ml"]],
     method: "シェイク",
     garnish: "なし",
     glass: "カクテルグラス"
@@ -260,11 +278,8 @@ const cocktails = [
   {
     name: "Margarita",
     jp: "マルガリータ",
-    recipe: [
-      ["tequila", "50 ml"],
-      ["cointreau", "20 ml"],
-      ["lime", "15 ml"]
-    ],
+    short: true,
+    recipe: [["tequila", "53 ml"], ["cointreau", "21 ml"], ["lime", "16 ml"]],
     method: "シェイク",
     garnish: "グラスの縁の半周に塩（任意）",
     glass: "カクテルグラス"
@@ -272,11 +287,8 @@ const cocktails = [
   {
     name: "Manhattan",
     jp: "マンハッタン",
-    recipe: [
-      ["whiskey", "50 ml"],
-      ["sweet", "20 ml"],
-      ["bitters", "2 dash"]
-    ],
+    short: true,
+    recipe: [["whiskey", "64.5 ml"], ["sweet", "25.5 ml"], ["bitters", "2 dash"]],
     method: "ステア",
     garnish: "カクテルチェリー",
     glass: "カクテルグラス"
@@ -296,11 +308,8 @@ const cocktails = [
   {
     name: "Gimlet",
     jp: "ギムレット",
-    recipe: [
-      ["gin", "60 ml"],
-      ["lime", "20 ml"],
-      ["sugar", "10 ml"]
-    ],
+    short: true,
+    recipe: [["gin", "60 ml"], ["lime", "20 ml"], ["sugar", "10 ml"]],
     method: "シェイク",
     garnish: "なし",
     glass: "カクテルグラス"
@@ -321,11 +330,8 @@ const cocktails = [
   {
     name: "Kamikaze",
     jp: "カミカゼ",
-    recipe: [
-      ["vodka", "30 ml"],
-      ["cointreau", "30 ml"],
-      ["lime", "30 ml"]
-    ],
+    short: true,
+    recipe: [["vodka", "30 ml"], ["cointreau", "30 ml"], ["lime", "30 ml"]],
     method: "シェイク",
     garnish: "なし",
     glass: "カクテルグラス"
@@ -342,7 +348,8 @@ const cocktails = [
   {
     name: "Boulevardier",
     jp: "ブールヴァルディエ",
-    recipe: [["whiskey", "45 ml"], ["campari", "30 ml"], ["sweet", "30 ml"]],
+    short: true,
+    recipe: [["whiskey", "39 ml"], ["campari", "25.5 ml"], ["sweet", "25.5 ml"]],
     method: "バーボンまたはライを使用。氷とステアし、冷やしたグラスに注ぐ",
     glass: "カクテルグラス",
     garnish: "オレンジピール（レモンピールでも可）",
@@ -369,6 +376,7 @@ const cocktails = [
   {
     name: "White Lady",
     jp: "ホワイト・レディ",
+    short: true,
     recipe: [["gin", "40 ml"], ["triple", "30 ml"], ["lemon", "20 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
@@ -378,6 +386,7 @@ const cocktails = [
   {
     name: "Sidecar",
     jp: "サイドカー",
+    short: true,
     recipe: [["cognac", "50 ml"], ["triple", "20 ml"], ["lemon", "20 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
@@ -396,7 +405,8 @@ const cocktails = [
   {
     name: "Bee’s Knees",
     jp: "ビーズ・ニーズ",
-    recipe: [["gin", "52.5 ml"], ["honey", "小さじ2"], ["lemon", "22.5 ml"], ["orange", "22.5 ml"]],
+    short: true,
+    recipe: [["gin", "43.5 ml"], ["honey", "8.5 ml"], ["lemon", "19 ml"], ["orange", "19 ml"]],
     method: "果汁にハニーシロップを溶かし、ドライジンと氷を加えてシェイク。冷やしたグラスに注ぐ",
     glass: "カクテルグラス",
     garnish: "レモンまたはオレンジのピール（任意）",
@@ -459,7 +469,8 @@ const cocktails = [
   {
     name: "Espresso Martini",
     jp: "エスプレッソ・マティーニ",
-    recipe: [["vodka", "50 ml"], ["coffee", "30 ml"], ["sugar", "10 ml"], ["espresso", "1ショット"]],
+    short: true,
+    recipe: [["vodka", "37.5 ml"], ["coffee", "22.5 ml"], ["sugar", "7.5 ml"], ["espresso", "22.5 ml"]],
     method: "カルーアと濃いエスプレッソを使用。全材料を氷と強くシェイクし、冷やしたグラスに注ぐ",
     glass: "カクテルグラス",
     garnish: "コーヒー豆3粒",
@@ -468,11 +479,155 @@ const cocktails = [
   {
     name: "Lemon Drop Martini",
     jp: "レモン・ドロップ・マティーニ",
-    recipe: [["vodka", "30 ml"], ["triple", "20 ml"], ["lemon", "15 ml"]],
+    short: true,
+    recipe: [["vodka", "41.5 ml"], ["triple", "27.5 ml"], ["lemon", "21 ml"]],
     method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
     glass: "カクテルグラス",
     garnish: "なし",
     iba: "lemon-drop-martini"
+  },
+  {
+    name: "Dry Manhattan",
+    jp: "ドライ・マンハッタン",
+    short: true,
+    recipe: [["whiskey", "67.5 ml"], ["dry", "22.5 ml"], ["bitters", "1 dash"]],
+    method: "バーボンまたはライを使用。氷とステアし、冷やしたグラスにこす",
+    glass: "カクテルグラス",
+    garnish: "レモンピール",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Rusty Nail",
+    jp: "ラスティ・ネイル",
+    recipe: [["scotch", "45 ml"], ["drambuie", "25 ml"]],
+    method: "氷を入れたグラスに注ぎ、軽くステア",
+    glass: "ロックグラス",
+    garnish: "レモンピール",
+    iba: "rusty-nail"
+  },
+  {
+    name: "Jack Rose",
+    jp: "ジャック・ローズ",
+    short: true,
+    recipe: [["calvados", "56.5 ml"], ["lime", "22.5 ml"], ["grenadine", "11 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "ライムピール（任意）",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Piña Colada",
+    jp: "ピニャ・コラーダ",
+    recipe: [["rum", "50 ml"], ["coconut", "30 ml"], ["pineapple", "50 ml"]],
+    method: "氷と一緒にブレンダーにかけ、大きめのグラスに注いでストローを添える",
+    glass: "ゴブレット",
+    garnish: "パイナップルスライスとカクテルチェリー",
+    iba: "pina-colada"
+  },
+  {
+    name: "Aperol Spritz",
+    jp: "アペロール・スプリッツ",
+    recipe: [["prosecco", "90 ml"], ["aperol", "60 ml"], ["soda", "少量"]],
+    method: "氷を入れたグラスに順に注ぎ、軽くステア",
+    glass: "ワイングラス",
+    garnish: "オレンジスライス",
+    iba: "spritz"
+  },
+  {
+    name: "Cosmopolitan",
+    jp: "コスモポリタン",
+    short: true,
+    recipe: [["vodka", "36 ml"], ["cointreau", "13.5 ml"], ["lime", "13.5 ml"], ["cranberry", "27 ml"]],
+    method: "シトロンウォッカを使用。氷とシェイクし、大きめのグラスにこす",
+    glass: "カクテルグラス",
+    garnish: "レモンツイスト",
+    iba: "cosmopolitan"
+  },
+  {
+    name: "French Martini",
+    jp: "フレンチ・マティーニ",
+    short: true,
+    recipe: [["vodka", "54 ml"], ["raspberry", "18 ml"], ["pineapple", "18 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "レモンピールのオイルを振りかける",
+    iba: "french-martini"
+  },
+  {
+    name: "Shirley Temple",
+    jp: "シャーリー・テンプル",
+    recipe: [["grenadine", "20 ml"], ["ale", "120 ml"]],
+    method: "氷を入れたグラスに注ぎ、軽くステア。ノンアルコールのジンジャーエールを使う",
+    glass: "ハイボールグラス",
+    garnish: "カクテルチェリー",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Darjeeling Cooler",
+    jp: "ダージリン・クーラー",
+    recipe: [["tea", "30 ml"], ["raspberry", "10 ml"], ["lemon", "10 ml"], ["ale", "適量"]],
+    method: "ジンジャーエール以外を氷とシェイク。氷を入れたグラスにこし、ジンジャーエールで満たす",
+    glass: "ハイボールグラス",
+    garnish: "レモンスライス",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Last Word",
+    jp: "ラスト・ワード",
+    short: true,
+    recipe: [["gin", "22.5 ml"], ["chartreuse", "22.5 ml"], ["maraschino", "22.5 ml"], ["lime", "22.5 ml"]],
+    method: "マラスキーノはルクサルドを使用。氷とシェイクし、冷やしたグラスにこす",
+    glass: "カクテルグラス",
+    garnish: "なし",
+    iba: "last-word"
+  },
+  {
+    name: "Old Cuban",
+    jp: "オールド・キューバン",
+    recipe: [["mint", "6〜8枚"], ["aged", "45 ml"], ["lime", "22.5 ml"], ["sugar", "30 ml"], ["bitters", "2 dash"], ["champagne", "60 ml"]],
+    method: "辛口シャンパン以外を氷とシェイクし、冷やしたグラスにこす。シャンパンまたはプロセッコで仕上げる",
+    glass: "カクテルグラス",
+    garnish: "ミントの枝",
+    iba: "old-cuban"
+  },
+  {
+    name: "Final Ward",
+    jp: "ファイナルワード",
+    short: true,
+    recipe: [["bourbon", "22.5 ml"], ["chartreuse", "22.5 ml"], ["maraschino", "22.5 ml"], ["lemon", "22.5 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "なし",
+    source: "BAR INDEX 参考配合"
+  },
+  {
+    name: "Alexander",
+    jp: "アレキサンダー",
+    short: true,
+    recipe: [["cognac", "30 ml"], ["cacao", "30 ml"], ["cream", "30 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "ナツメグをすりおろして振る",
+    iba: "alexander"
+  },
+  {
+    name: "Bloody Mary",
+    jp: "ブラッディメアリー",
+    recipe: [["vodka", "45 ml"], ["tomato", "90 ml"], ["lemon", "15 ml"], ["sauce", "2 dash"], ["tabasco", "お好みで"], ["salt", "お好みで"], ["pepper", "お好みで"]],
+    method: "氷と一緒にミキシンググラスで軽くステアし、グラスに注ぐ",
+    glass: "ロックグラス",
+    garnish: "セロリとレモンのくし切り（任意）",
+    iba: "bloody-mary"
+  },
+  {
+    name: "Vesper Martini",
+    jp: "ヴェスパマティーニ",
+    short: true,
+    recipe: [["gin", "60 ml"], ["vodka", "20 ml"], ["lillet", "10 ml"]],
+    method: "氷とシェイクし、冷やしたグラスにこして注ぐ",
+    glass: "カクテルグラス",
+    garnish: "レモンピール",
+    iba: "vesper"
   }
 ];
 
@@ -482,6 +637,11 @@ let selected = new Set();
 function normalize(value) {
   return value.normalize("NFKC")
     .toLowerCase()
+    .replace(/ñ/g, "n")
+    .replace(/ピニャ/g, "ピナ")
+    .replace(/ベスパ/g, "ヴェスパ")
+    .replace(/アレクサンダ/g, "アレキサンダ")
+    .replace(/ブラッディマリ/g, "ブラッディメアリ")
     .replace(/[’']/g, "")
     .replace(/[\s・ー-]/g, "");
 }
@@ -506,10 +666,29 @@ function setMode(value) {
 
 // Short names that can also mark a boundary in unspaced input.
 const ingredientAliases = {
+  scotch: ["スコッチ", "scotch", "ウイスキー", "ウィスキー", "whiskey", "whisky"],
+  calvados: ["カルバドス"],
+  grenadine: ["グレナデン", "グレナディン", "grenadine"],
+  pineapple: ["パイン", "パイナップル", "pineapple"],
+  coconut: ["ココナッツ", "coconut"],
+  prosecco: ["スパークリング", "sparkling"],
+  cranberry: ["クランベリー", "cranberry"],
+  raspberry: ["ラズベリー", "フランボワーズ", "raspberry"],
+  ale: ["ジンジャー", "ginger", "ジンジャーエール"],
+  tea: ["紅茶", "ティー", "ダージリン", "tea"],
+  chartreuse: ["シャルトリューズ", "chartreuse", "シャルトリューズヴェール"],
+  maraschino: ["マラスキノ"],
+  aged: ["ダークラム", "ラム", "rum", "dark rum"],
+  cacao: ["カカオ", "cacao"],
+  cream: ["クリーム", "cream"],
+  tomato: ["トマト", "tomato"],
+  sauce: ["ウスター"],
+  pepper: ["胡椒", "コショウ"],
+  lillet: ["リレ", "lillet"],
   coffee: ["カルーア", "kahlua", "コーヒー", "coffee"],
   ginger: ["ジンジャー", "ginger"],
   orange: ["オレンジ", "orange"],
-  champagne: ["シャンパーニュ"],
+  champagne: ["シャンパーニュ", "スパークリング", "sparkling"],
   cachaca: ["cachaca"],
   honey: ["はちみつ", "蜂蜜", "ハニー", "honey"],
   cane: ["砂糖", "sugar"],
@@ -628,7 +807,7 @@ function render() {
     matches.length ? matches.map(c => {
 
       const missing = c.recipe
-        .filter(([key, amount]) => !selected.has(key) && !amount.includes("任意"))
+        .filter(([key, amount]) => !selected.has(key) && !amount.includes("任意") && amount !== "お好みで")
         .map(([key]) => materials[key][1]);
 
       return `
@@ -645,11 +824,11 @@ function render() {
 
           <div class="method">
             製法：${c.method}<br>
-            グラス：${c.glass}<br>
+            グラス：${c.glass}${c.short ? "（ショート・90 ml）" : ""}<br>
             ガーニッシュ：${c.garnish}<br>
             ${c.iba
-              ? `<a style="color:inherit" href="https://iba-world.com/iba-cocktail/${c.iba}/" target="_blank" rel="noopener">IBA 公式レシピ ↗</a>`
-              : "BAR INDEX 既存レシピ"}
+              ? `<a style="color:inherit" href="https://iba-world.com/iba-cocktail/${c.iba}/" target="_blank" rel="noopener">${c.short ? "IBA 公式の元配合" : "IBA 公式レシピ"} ↗</a>`
+              : c.source || "BAR INDEX レシピ"}
           </div>
 
           ${mode === "ingredient" && selected.size

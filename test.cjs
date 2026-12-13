@@ -75,3 +75,20 @@ for (const [id, {keys}] of Object.entries(baseSpirits)) {
   toggleIngredient(id);
 }
 console.log(rows.length, 'cocktails,', Object.keys(materials).length, 'ingredients passed');
+
+for (const [keys, terms, buttons] of [
+  [['brandy','cognac','calvados','pisco'], ['ブランデー','コニャック','こにゃっく','Brandy','Cognac'], ['brandy','cognac','brandyBase']],
+  [['cointreau','triple'], ['コアントロー','トリプルセック','とりぷるせっく','Cointreau','Triple Sec'], ['triple','cointreau']]
+]) {
+  const expected = rows.filter(c => c.recipe.some(([key]) => keys.includes(key))).map(c => c.name);
+  for (const q of terms) assert.deepEqual(results('ingredientSearch', q), expected, q);
+  for (const key of buttons) {
+    toggleIngredient(key);
+    assert.deepEqual(results('ingredientSearch', '').sort(), [...expected].sort());
+    toggleIngredient(key);
+  }
+  console.log(terms[0], expected.length);
+}
+for (const q of ['コニャックコアントローレモン', 'ぶらんでーとりぷるせっくれもん', 'Cognac Triple Sec Lemon']) {
+  assert.deepEqual(results('ingredientSearch', q), ['Sidecar', 'Between the Sheets']);
+}

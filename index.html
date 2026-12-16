@@ -265,6 +265,8 @@ const materials = {
   salt: ["Celery Salt", "セロリソルト"],
   pepper: ["Pepper", "こしょう"],
   lillet: ["Lillet Blanc", "リレ・ブラン"],
+  suze: ["Suze", "スーズ"],
+  elderflower: ["Elderflower Liqueur", "エルダーフラワーリキュール"],
   peach: ["Peach Schnapps", "ピーチシュナップス"],
   violet: ["Creme de Violette", "バイオレットリキュール"],
   whitePeach: ["White Peach Puree", "白桃ピューレ"],
@@ -358,6 +360,15 @@ const cocktails = [
     garnish: "オレンジスライス半枚",
     glass: "ロックグラス",
     iba: "negroni"
+  },
+  {
+    name: "White Negroni",
+    jp: "ホワイトネグローニ",
+    recipe: [["gin", "30 ml"], ["lillet", "30 ml"], ["suze", "30 ml"]],
+    method: "氷とステアし、氷を入れたグラスにこす",
+    glass: "ロックグラス",
+    garnish: "グレープフルーツピール",
+    source: "Suze 公式レシピ（等量）"
   },
   {
     name: "Daiquiri",
@@ -607,6 +618,16 @@ const cocktails = [
     glass: "ワイングラス",
     garnish: "オレンジスライス",
     iba: "spritz"
+  },
+  {
+    name: "Hugo Spritz",
+    jp: "ヒューゴスプリッツァ",
+    aliases: ["ヒューゴスプリッツ", "ユーゴスプリッツ", "Hugo Spritzer"],
+    recipe: [["elderflower", "40 ml"], ["prosecco", "60 ml"], ["soda", "60 ml"]],
+    method: "ビルド。氷入りのグラスにプロセッコ、ソーダ、エルダーフラワーリキュールを注ぎ、軽く混ぜる",
+    glass: "ワイングラス",
+    garnish: "ミントの枝とライムウェッジ",
+    source: "St-Germain 公式レシピ"
   },
   {
     name: "Cosmopolitan",
@@ -1509,6 +1530,8 @@ const ingredientAliases = {
   sauce: ["ウスター"],
   pepper: ["胡椒", "コショウ"],
   lillet: ["リレ", "lillet"],
+  suze: ["スーズ", "スーズリキュール"],
+  elderflower: ["エルダーフラワー", "サンジェルマン", "St-Germain", "Saint Germain"],
   coffee: ["カルーア", "kahlua", "コーヒー", "coffee"],
   ginger: ["ジンジャー", "ginger"],
   orange: ["オレンジ", "orange"],

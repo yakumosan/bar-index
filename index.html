@@ -201,7 +201,7 @@ footer {
 </div>
 <div id="results"></div>
 
-<footer>BAR INDEX — VERSION 0.1</footer>
+<footer>BAR INDEX — VERSION 0.2</footer>
 
 </main>
 
@@ -1768,6 +1768,66 @@ ingredientSearch.addEventListener("search", render);
 
 render();
 
+</script>
+<script>
+(() => {
+  const key = "bar-index:resume";
+  const current = new URL(location.href);
+  const revision = current.searchParams.get("_bar");
+  if (revision) {
+    current.searchParams.delete("_bar");
+    history.replaceState(null, "", current);
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+      if (saved?.revision === revision) {
+        nameSearch.value = saved.name;
+        ingredientSearch.value = saved.ingredient;
+        selected = new Set(saved.keys.filter(k => k in materials));
+        setMode(saved.mode);
+        setUnit(saved.unit);
+        scrollTo(0, saved.y);
+      }
+    } catch {}
+  }
+
+  // Recipes and application logic live in the inline scripts.
+  const signature = doc => Array.from(doc.querySelectorAll("style, script, footer"),
+    node => node.textContent).join("\n");
+  const installed = signature(document);
+  let checking = false;
+  async function check() {
+    if (checking || document.hidden || !/^https?:$/.test(location.protocol)) return;
+    checking = true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const url = new URL(location.href);
+      const revision = String(Date.now());
+      url.searchParams.set("_bar", revision);
+      const response = await fetch(url, {cache: "no-store", signal: controller.signal});
+      if (!response.ok || response.redirected) return;
+      const html = await response.text();
+      if (!html.trimEnd().endsWith("</html>")) return;
+      const next = new DOMParser().parseFromString(html, "text/html");
+      if (next.title !== "BAR INDEX" || !next.querySelector("#search") ||
+          !next.querySelector("script") || signature(next) === installed || document.hidden) return;
+      try {
+        sessionStorage.setItem(key, JSON.stringify({revision, name: nameSearch.value,
+          ingredient: ingredientSearch.value, keys: [...selected], mode, unit, y: scrollY}));
+      } catch {}
+      location.replace(url);
+    } catch {
+      // Keep the current screen usable offline.
+    } finally {
+      clearTimeout(timer);
+      checking = false;
+    }
+  }
+  addEventListener("pageshow", event => { if (!revision || event.persisted) check(); });
+  document.addEventListener("visibilitychange", check);
+  addEventListener("online", check);
+})();
 </script>
 </body>
 </html>
